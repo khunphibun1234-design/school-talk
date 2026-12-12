@@ -201,7 +201,11 @@ function profileSheet(){
  mrSheet('Profile',(x)=>{const btns=[];
   const pick=v=>{avSet(v);btns.forEach(b=>{const on=b.dataset.av===v;b.setAttribute('aria-pressed',String(on));b.querySelector('img').src=avPic(b.dataset.av,on?'wave':'')});if(DREW)render()};
   const cur=avGet();
+  const ac=acActive();
   return [el('div',{class:'row'},el('h2',{},'Profile⁣โปรไฟล์'),x),
+   ac?el('div',{class:'acbox','data-account':ac.id},el('b',{},ac.id==='guest'?'Guest⁣ผู้เยี่ยมชม (ไม่มีบัญชี)':ac.nick),
+    ac.id==='guest'?null:el('small',{},'Student ID · รหัสประจำตัว '+ac.sid+' · '+ac.cls+' · No. เลขที่ '+ac.no),
+    el('button',{class:'btn acout',type:'button','data-ac':'logout',onclick:acLogout},'Log out / Switch user⁣ออกจากระบบ / เปลี่ยนผู้ใช้')):null,
    el('h3',{},'Choose your character⁣เลือกตัวละครของคุณ'),
    el('ul',{class:'pfpick'},Object.keys(AVS).map(k=>{const b=el('button',{type:'button','data-av':k,'aria-pressed':String(cur===k),onclick:()=>pick(k)},
      el('img',{src:avPic(k,cur===k?'wave':''),alt:'',width:'136',height:'384',decoding:'async'}),el('b',{},AVS[k][0]),el('small',{},AVS[k][1]),el('span',{class:'pfon'},'✓ Selected · เลือกแล้ว'));
@@ -859,5 +863,5 @@ function openScene(id,bl){
  return true}
 return {open,openScene,mount,unmount,close:closeTown,get g(){return TOWN},SCENES,LOCKED,hubData:id=>{const s=SCENES.find(x=>x.id===id);return s&&hubOK(s)?(HUB[id]||hubAuto(s)):null},shop:SHOPI,rw:{read:rwRead,xp:rwXP,grant:rwGrant,canteen:canteenMission},
  core:{key:CORE_KEY,mission:CORE_M02,status:coreStatus,open:coreOpen,missions:missionsSheet},
- daily:{key:DM_KEY,missions:DAILY_MISSIONS,day:dmDay,today:dmToday,items:dmItems,status:dmStatus,open:dmOpen,preview:DM_PREVIEW,hostOK:dmHostOK,why:DM_WHY}};/* ST-MEX-001 local prototype: read-only handles for the tests *//* CORE-M02 local prototype: read-only handles for the tests */
+ daily:{key:DM_KEY,missions:DAILY_MISSIONS,day:dmDay,today:dmToday,items:dmItems,status:dmStatus,open:dmOpen,preview:DM_PREVIEW,hostOK:dmHostOK,why:DM_WHY},ac:{key:AC_KEY,prog:AC_PROG,load:acLoad,active:acActive,gate:acGate}};/* ST-MEX-001 local prototype: read-only handles for the tests *//* CORE-M02 local prototype: read-only handles for the tests */
 })();

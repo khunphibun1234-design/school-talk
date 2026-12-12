@@ -367,7 +367,8 @@ label.row{cursor:pointer}
 .mapwrap{border-radius:12px;overflow:hidden;border:2px solid var(--line);line-height:0}.tmap{width:100%;height:auto;display:block}
 .pl{cursor:pointer}.pl:focus{outline:none}.pl:focus rect:first-child,.pl:hover rect:first-child{stroke:#fff;stroke-width:4}.pl.lock{opacity:.6}
 .pn{font:800 17px var(--f);fill:#fff}.pt{font:600 12px var(--f);fill:#fff}.ps{font:800 13px var(--f);fill:#ffe27a}
-.sheetbg{position:fixed;inset:0;background:#0007;z-index:80;display:grid;place-items:center;padding:14px}.sheet{width:100%;max-width:440px;max-height:86vh;overflow:auto}
+.sheetbg{position:fixed;inset:0;background:#0007;z-index:80;display:grid;place-items:center;padding:14px}
+/* accounts gate (12 Dec 2026) */.acgate{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;overflow:auto;background:linear-gradient(180deg,#BFE3FF,#F4F8FF)}.accard{width:100%;max-width:420px;box-sizing:border-box;background:#fff;border-radius:22px;padding:22px 18px;box-shadow:0 10px 30px rgba(21,33,59,.18);display:grid;gap:12px;text-align:center;color:#15213B}.aclogo{width:110px;height:auto;margin:0 auto}.accard h2{margin:0;font-size:1.35rem}.acsub{margin:-6px 0 4px;color:#55607A}.acbig{width:100%;min-height:52px}.accard .btn.acsec{background:#fff;background-image:none;border:2px solid #2F5BFF;color:#2F5BFF;box-shadow:none}.accard .btn.acsec *{color:#2F5BFF}.accard .btn.tx{background:none;background-image:none;border:0;box-shadow:none;color:#2F5BFF;min-height:40px}.accard .btn.tx *{color:#2F5BFF}.acbox .btn.acout{background:#fff;background-image:none;border:2px solid #F3C4C0;color:#B42318;box-shadow:none}.acbox .btn.acout *{color:#B42318}.acguest{justify-self:center}.acnote{margin:4px 0 0;font-size:.8rem;color:#55607A}.acf{display:grid;gap:4px;text-align:left;font-weight:700}.acf small{display:block;font-weight:500;color:#55607A;font-size:.78rem}.acf input,.acf select{font:inherit;font-weight:500;padding:11px 12px;border:2px solid #DCE7FF;border-radius:12px;background:#F8FAFF;color:#15213B;width:100%;box-sizing:border-box;min-height:46px}.acf input:focus,.acf select:focus{outline:none;border-color:#2F5BFF}.acrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acmsg{margin:0;min-height:1.2em;color:#B42318;font-size:.85rem;font-weight:600}.acmsg:empty{display:none}.acbox{display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:#F4F8FF;border:2px solid #DCE7FF;margin:6px 0 10px}.acbox small{color:#55607A}.acout{justify-self:start}.sheet{width:100%;max-width:440px;max-height:86vh;overflow:auto}
 .sheet .row{justify-content:space-between;flex-wrap:nowrap}.tgame .tx,.town .tx,.tpanel .tx,.sheet .tx{margin-left:auto;background:none;border:0;font-size:1.6rem;min-width:44px;min-height:44px;color:var(--ink)}
 .tstamps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tstamp{border:2px dashed var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:center;font-size:.8rem;text-align:center}
 .tstamp.on{border:2px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}.tstamp b{color:var(--c)}
@@ -982,7 +983,7 @@ function vcKey(text,slow){const s=(slow?'s|':'n|')+String(text).replace(/\s+/g,'
   for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
   h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
   return(4294967296*(2097151&h2)+(h1>>>0)).toString(16)}
-const BUILD='20261212o';/* bump when voice files change: it forces browsers to fetch the new files together */
+const BUILD='20261212p';/* bump when voice files change: it forces browsers to fetch the new files together */
 try{fetch('voice/index.json?v='+BUILD).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.clips&&j.bundles)VC.idx=j}).catch(e=>{VC.err='index: '+e})}catch(e){}
 /* One shared <audio> element (works with the iPhone silent switch). It is "unlocked" by the first tap. */
 function vcEl(){try{if(!VC.el){VC.el=new Audio();VC.el.preload='auto';VC.el.setAttribute('playsinline','')}
@@ -4998,6 +4999,73 @@ function dmFutureRow(e,t,reopen){const M=DAILY_MISSIONS[0],st=dmStatus(M),tag=st
  return el('li',{class:'dmrow','data-dm-card':M.id},el('span',{},el('b',{},e),el('small',{},t),el('small',{class:'dmname'},M.name+' · '+M.nameTh+' · '+st.done+' / '+st.total)),
   el('span',{class:'mrtag '+tag[2]},tag[0]+' · '+tag[1]),
   el('button',{class:'btn cta dmgo','data-act':'dm-open',type:'button',onclick:reopen},DM_PLACEHOLDER.cardOpen[0]+'⁣'+DM_PLACEHOLDER.cardOpen[1]))}
+/* ===== Accounts on this device (owner request, 12 Dec 2026) =====
+   Log in / Register / Continue as guest. LOCAL ONLY: accounts and progress stay on this phone; nothing is sent anywhere,
+   no password, no server. Register asks: nickname, student ID, class, number.
+   Each account has its own progress: the progress keys below are swapped when another account logs in (then the page reloads).
+   Research records (sanor-town-research-*) are NOT touched and are not split by account. */
+const AC_KEY='sanor-town-accounts-v1';
+const AC_PROG=['sanor-town-app-v1','sanor-town-avatar-v1','sanor-town-core-missions-v1','sanor-town-daily-missions-v1','sanor-town-rewards-v1'];
+const AC_CLASSES=Array.from({length:15},(_,i)=>'ม.2/'+(i+1));
+function acLoad(){try{const d=JSON.parse(localStorage.getItem(AC_KEY)||'null');if(d&&Array.isArray(d.accounts)&&d.snaps&&typeof d.snaps==='object')return d}catch(e){}
+ return {v:1,accounts:[],active:null,live:null,snaps:{}}}
+function acSave(d){try{localStorage.setItem(AC_KEY,JSON.stringify(d));return true}catch(e){return false}}
+const acGuest={id:'guest',nick:'Guest'};
+function acFind(d,id){return id==='guest'?acGuest:d.accounts.find(a=>a.id===id)||null}
+function acActive(){const d=acLoad();return d.active?acFind(d,d.active):null}
+/* switch the live progress to account id; returns true when the page must reload */
+function acSwitch(id){const d=acLoad();
+ if(d.live===null||d.live===id){d.live=id;d.active=id;acSave(d);return false}/* first account on this phone keeps the progress already here */
+ const snap={};AC_PROG.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)snap[k]=v}catch(e){}});d.snaps[d.live]=snap;
+ const next=d.snaps[id]||{};AC_PROG.forEach(k=>{try{if(next[k]!==undefined)localStorage.setItem(k,next[k]);else localStorage.removeItem(k)}catch(e){}});
+ delete d.snaps[id];d.live=id;d.active=id;acSave(d);return true}
+function acLogout(){const d=acLoad();d.active=null;acSave(d);location.reload()}
+function acLabel(a){return a.id==='guest'?'Guest · ผู้เยี่ยมชม':a.nick+' · '+a.cls+' No. '+a.no}
+/* the Log in / Register / Guest screen (shown when nobody is logged in) */
+function acGate(){if(document.getElementById('acgate'))return;
+ const wrap=el('div',{id:'acgate',class:'acgate',role:'dialog','aria-modal':'true','aria-label':'Log in'});
+ const card=el('div',{class:'accard'});wrap.append(card);document.body.append(wrap);
+ const done=id=>{if(acSwitch(id)){location.reload();return}wrap.remove();if(typeof DREW!=='undefined'&&DREW&&typeof render==='function')render()};
+ const msg=el('p',{class:'acmsg',role:'alert','aria-live':'polite'});
+ const field=(lab,th,input)=>el('label',{class:'acf'},el('span',{},lab,el('small',{},th)),input);
+ const head=sub=>[el('img',{class:'aclogo',src:'img/sanor-town-logo-light.png',alt:'School Talk',width:'120',height:'117'}),el('h2',{},sub[0]),el('p',{class:'acsub'},sub[1])];
+ function home(){msg.textContent='';
+  card.replaceChildren(...head(['Welcome to School Talk','ยินดีต้อนรับสู่ School Talk']),
+   el('button',{class:'btn cta acbig',type:'button','data-ac':'login',onclick:login},'Log in⁣เข้าสู่ระบบ'),
+   el('button',{class:'btn acbig acsec',type:'button','data-ac':'register',onclick:register},'Register⁣ลงทะเบียน'),
+   el('button',{class:'btn tx acguest',type:'button','data-ac':'guest',onclick:()=>done('guest')},'Continue as guest⁣เข้าใช้โดยไม่มีบัญชี'),
+   el('p',{class:'acnote'},'Your account and progress are saved on this phone only. Nothing is sent anywhere.⁣บัญชีและความก้าวหน้าบันทึกในโทรศัพท์เครื่องนี้เท่านั้น ไม่ส่งไปที่ใด'))}
+ function login(){msg.textContent='';const d=acLoad();
+  const sid=el('input',{type:'text',inputmode:'numeric',autocomplete:'off',maxlength:'10',name:'sid','aria-label':'Student ID'});
+  card.replaceChildren(...head(['Log in','เข้าสู่ระบบ']),
+   field('Student ID','รหัสประจำตัวนักเรียน',sid),msg,
+   el('button',{class:'btn cta acbig',type:'button','data-ac':'login-go',onclick:()=>{const v=sid.value.trim();const a=d.accounts.find(x=>x.sid===v);
+     if(!/^\d{3,10}$/.test(v)){msg.textContent='Please type your student ID (numbers only). · กรุณากรอกรหัสประจำตัวนักเรียน (ตัวเลขเท่านั้น)';sid.focus();return}
+     if(!a){msg.textContent='No account with this student ID on this phone. Please register first. · ยังไม่มีบัญชีรหัสนี้ในเครื่องนี้ กรุณาลงทะเบียนก่อน';return}
+     done(a.id)}},'Log in⁣เข้าสู่ระบบ'),
+   el('button',{class:'btn tx',type:'button',onclick:register},'No account? Register⁣ยังไม่มีบัญชี ลงทะเบียน'),
+   el('button',{class:'btn tx',type:'button',onclick:home},'◀ Back⁣กลับ'));sid.focus()}
+ function register(){msg.textContent='';
+  const nick=el('input',{type:'text',autocomplete:'off',maxlength:'20',name:'nick','aria-label':'Nickname'});
+  const sid=el('input',{type:'text',inputmode:'numeric',autocomplete:'off',maxlength:'10',name:'sid','aria-label':'Student ID'});
+  const cls=el('select',{name:'cls','aria-label':'Class'},el('option',{value:''},'—'),...AC_CLASSES.map(c=>el('option',{value:c},c)));
+  const no=el('input',{type:'number',inputmode:'numeric',min:'1',max:'60',name:'no','aria-label':'Number'});
+  card.replaceChildren(...head(['Register','ลงทะเบียน']),
+   field('Nickname','ชื่อเล่น',nick),field('Student ID','รหัสประจำตัวนักเรียน',sid),
+   el('div',{class:'acrow'},field('Class','ห้อง',cls),field('Number','เลขที่',no)),msg,
+   el('button',{class:'btn cta acbig',type:'button','data-ac':'register-go',onclick:()=>{const d=acLoad();
+     const n=nick.value.trim(),s=sid.value.trim(),c=cls.value,k=parseInt(no.value,10);
+     if(!n){msg.textContent='Please type your nickname. · กรุณากรอกชื่อเล่น';nick.focus();return}
+     if(!/^\d{3,10}$/.test(s)){msg.textContent='Student ID: numbers only. · รหัสประจำตัวนักเรียน: ตัวเลขเท่านั้น';sid.focus();return}
+     if(!c){msg.textContent='Please choose your class. · กรุณาเลือกห้อง';cls.focus();return}
+     if(!(k>=1&&k<=60)){msg.textContent='Number: 1–60. · เลขที่ 1–60';no.focus();return}
+     if(d.accounts.some(a=>a.sid===s)){msg.textContent='This student ID is already registered on this phone. Please log in. · รหัสนี้ลงทะเบียนในเครื่องนี้แล้ว กรุณาเข้าสู่ระบบ';return}
+     const a={id:'u'+Date.now().toString(36),nick:n,sid:s,cls:c,no:k,created:new Date().toISOString()};d.accounts.push(a);
+     if(!acSave(d)){msg.textContent='Cannot save on this phone. · บันทึกในเครื่องนี้ไม่ได้';return}
+     done(a.id)}},'Register⁣ลงทะเบียน'),
+   el('button',{class:'btn tx',type:'button',onclick:login},'Have an account? Log in⁣มีบัญชีแล้ว เข้าสู่ระบบ'),
+   el('button',{class:'btn tx',type:'button',onclick:home},'◀ Back⁣กลับ'));nick.focus()}
+ home()}
 /* ===== ST-UX-007 CS-1: station Hub with learning modes (School Canteen first). Talk = the 3D scene (unchanged).
    Words / Listen / Speak / Read / Write / Quiz are practice: they never change stars, money or XP. Speak is practice only (no microphone, no score). ===== */
 const HUBMODES=[['talk','Talk','คุยภารกิจหลัก','\u{1F4AC}'],['words','Words','คำศัพท์','\u{1F524}'],['listen','Listen','ฟัง','\u{1F3A7}'],['speak','Speak','พูดตาม','\u{1F5E3}️'],
@@ -5201,7 +5269,11 @@ function profileSheet(){
  mrSheet('Profile',(x)=>{const btns=[];
   const pick=v=>{avSet(v);btns.forEach(b=>{const on=b.dataset.av===v;b.setAttribute('aria-pressed',String(on));b.querySelector('img').src=avPic(b.dataset.av,on?'wave':'')});if(DREW)render()};
   const cur=avGet();
+  const ac=acActive();
   return [el('div',{class:'row'},el('h2',{},'Profile⁣โปรไฟล์'),x),
+   ac?el('div',{class:'acbox','data-account':ac.id},el('b',{},ac.id==='guest'?'Guest⁣ผู้เยี่ยมชม (ไม่มีบัญชี)':ac.nick),
+    ac.id==='guest'?null:el('small',{},'Student ID · รหัสประจำตัว '+ac.sid+' · '+ac.cls+' · No. เลขที่ '+ac.no),
+    el('button',{class:'btn acout',type:'button','data-ac':'logout',onclick:acLogout},'Log out / Switch user⁣ออกจากระบบ / เปลี่ยนผู้ใช้')):null,
    el('h3',{},'Choose your character⁣เลือกตัวละครของคุณ'),
    el('ul',{class:'pfpick'},Object.keys(AVS).map(k=>{const b=el('button',{type:'button','data-av':k,'aria-pressed':String(cur===k),onclick:()=>pick(k)},
      el('img',{src:avPic(k,cur===k?'wave':''),alt:'',width:'136',height:'384',decoding:'async'}),el('b',{},AVS[k][0]),el('small',{},AVS[k][1]),el('span',{class:'pfon'},'✓ Selected · เลือกแล้ว'));
@@ -5859,12 +5931,14 @@ function openScene(id,bl){
  return true}
 return {open,openScene,mount,unmount,close:closeTown,get g(){return TOWN},SCENES,LOCKED,hubData:id=>{const s=SCENES.find(x=>x.id===id);return s&&hubOK(s)?(HUB[id]||hubAuto(s)):null},shop:SHOPI,rw:{read:rwRead,xp:rwXP,grant:rwGrant,canteen:canteenMission},
  core:{key:CORE_KEY,mission:CORE_M02,status:coreStatus,open:coreOpen,missions:missionsSheet},
- daily:{key:DM_KEY,missions:DAILY_MISSIONS,day:dmDay,today:dmToday,items:dmItems,status:dmStatus,open:dmOpen,preview:DM_PREVIEW,hostOK:dmHostOK,why:DM_WHY}};/* ST-MEX-001 local prototype: read-only handles for the tests *//* CORE-M02 local prototype: read-only handles for the tests */
+ daily:{key:DM_KEY,missions:DAILY_MISSIONS,day:dmDay,today:dmToday,items:dmItems,status:dmStatus,open:dmOpen,preview:DM_PREVIEW,hostOK:dmHostOK,why:DM_WHY},ac:{key:AC_KEY,prog:AC_PROG,load:acLoad,active:acActive,gate:acGate}};/* ST-MEX-001 local prototype: read-only handles for the tests *//* CORE-M02 local prototype: read-only handles for the tests */
 })();
 
 /* ============ START ============ */
 {const box=el('div',{class:'tinline'});$('#app').append(box);SanorTown.mount(box)}
 {const fb=document.getElementById('fbuild');if(fb)fb.textContent=BUILD}
+/* accounts on this device (12 Dec 2026): Log in / Register / Guest when nobody is logged in */
+if(!SanorTown.ac.active())SanorTown.ac.gate();
 /* Visit counter in the footer (teacher, 3 Nov): GoatCounter, no cookies, no personal data. Only the total number of visits is counted;
    game progress still stays on this device. Runs only on the live site (github.io), so tests and local copies are never counted.
    GC_CODE = the teacher's GoatCounter code (<code>.goatcounter.com, setting "Allow adding visitor counts on your website" on). Empty = off. */
