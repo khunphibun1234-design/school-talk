@@ -693,7 +693,7 @@ function gridBlock(list){
   b.addEventListener('click',()=>{if(locked)toast(nm[0]+' is coming soon. · เร็ว ๆ นี้');else goPlace(s,render)});
   wrap.append(el('li',{},b))});
  /* the teacher's picture (4 Nov): stations 22-24 fill the last row; under them a full-width banner (students with the app, map and quest) */
- wrap.append(el('li',{class:'sgbanner','aria-hidden':'true'},el('img',{src:'img/grid/deco-banner.jpg',alt:'',width:'937',height:'298',loading:'lazy',decoding:'async'})));
+ wrap.append(el('li',{class:'sgbanner','aria-hidden':'true'},el('img',{src:'img/grid/deco-banner.jpg',alt:'',width:'1400',height:'468',loading:'lazy',decoding:'async'})));
  return wrap}
 function mapBlock(list){
  const timed=list.some(s=>STIME[s.id]);
@@ -835,7 +835,7 @@ function navBar(){
    ("Tap a place to explore" and the map button in the picture open the list of places) */
 function lineHead(en,th,ld){/* the teacher's Sanor Town · Our School picture (3 Nov, top of the 22-card design) */
  return el('div',{class:'sxlh'},el('h2',{class:'vh'},'Our school line · สาย'+th),
-  el('div',{class:'sxlhm'},el('img',{src:'img/lines/ourschool-head.jpg',alt:'Sanor Town Our School: Explore your school, speak English, complete your quest',width:'941',height:'312',decoding:'async'})))}
+  el('div',{class:'sxlhm'},el('img',{src:'img/lines/ourschool-head.jpg',alt:'School Talk, Phibunmangsahan School: Choose a place and start talking!',width:'1400',height:'467',decoding:'async'})))}
 function TAB_EN(){const t=TABS.find(x=>x[0]===TAB)||TABS[0];return [t[1],t[2]]}
 /* the hero art: five transit lines (one per tab colour) crossing, with station dots */
 const SXMAP='<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7">'+
