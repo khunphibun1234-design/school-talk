@@ -88,7 +88,7 @@ const DT3=ex=>Object.assign(TT('','',"Yes, that's right. How much is it?","Yes, 
 /* worked examples for the stored text */
 const SHX={rice:{items:[{id:'rice_reg',q:1}],total:25,method:'cash',given:50,change:25},noodle:{items:[{id:'noodle_soup',q:1}],total:25,method:'qr',given:25,change:0},
  drinks:{items:[{id:'water',q:1}],total:5,method:'cash',given:5,change:0},bow:{items:[{id:'rice_reg',q:1},{id:'water',q:1}],grand:30,left:20,budget:50,methods:{cash:true,qr:false}}};
-SCENES.push({id:'canteen',name:'School Canteen · Phibun School',th:'โรงอาหาร 60 ปี',color:'#C2410C',orbit:true,
+SCENES.push({id:'canteen',name:'School Canteen',th:'โรงอาหาร 60 ปี',color:'#C2410C',orbit:true,
  /* ST-CNT-004 V1.2 choice-based lunch: pick ONE food seller (rice OR noodle), then water, then Bow = 3/3.
     budget/prices are game prices from the teacher; money left is worked out from what was bought (never stored). */
  shop:{budget:50,keep:5,max:5,legacy:{rice:'rice_reg',noodle:'noodle_soup',drinks:'water'},

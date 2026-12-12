@@ -2,7 +2,7 @@
    Moved out of the Gate 1 scene: the same four stalls and sellers (same dialogue), now on their own.
    The road and the school fence are at the back (north); cross on the zebra crossing to go back to Gate 1.
    Stalls, menu and prices are made up for the game; NPC names are made up. */
-SCENES.push({id:'market2',name:'Street Market · Phibun School',th:'ตลาดหน้าโรงเรียน (หลังเลิกเรียน)',color:'#EA580C',orbit:true,spawn:[0,1.4,0],bounds:[-12.4,12.4,-1.4,8.6],
+SCENES.push({id:'market2',name:'Street Market',th:'ตลาดหน้าโรงเรียน (หลังเลิกเรียน)',color:'#EA580C',orbit:true,spawn:[0,1.4,0],bounds:[-12.4,12.4,-1.4,8.6],
  exits:[{x0:-1.6,x1:1.6,z0:-1.4,z1:-.8,to:'gate1',at:[-6,4.4,Math.PI]}],/* the zebra crossing leads back to Gate 1 */
  build(){const c=mk();
   const CREAM=[.94,.9,.82],CAP=[.18,.37,.66],Z=1.6;

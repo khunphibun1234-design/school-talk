@@ -1,7 +1,7 @@
 /* ===== Our school: Guidance Room (ST-CNT-012 V1.0, 4 Nov). Reached from the Building 3 corridor (south-side door); no room number.
    Spots from the spec: A study-planning desk (Ms. Thipawan), B club information board (Bright), C careers poster stand (Saimai),
    D goal-planning table (Nuea). Everyday, positive practice only: not counselling. Clubs and jobs are made up. NPC names are made up. ===== */
-SCENES.push({id:'guidance',name:'Guidance Room · Phibun School',th:'ห้องแนะแนว',color:'#7C3AED',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'guidance',name:'Guidance Room',th:'ห้องแนะแนว',color:'#7C3AED',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[-1.5,1.6,Math.PI]}],/* the door leads back to the Building 3 corridor (south side) */
  build(){const c=mk();
   const WALL=[.96,.94,.9],CAP=[.62,.5,.36],WOOD=[.7,.52,.34],WOOD2=[.58,.42,.27],CHAIR=[.45,.35,.7],BOARD=[.82,.67,.45],LEG=[.4,.4,.42];

@@ -2,7 +2,7 @@
    Follows the football field story: Jo hurt his ankle, the player brings him here. Reached from the football field
    (south-east path); the door at the back leads back there. Low side/back walls so the 360-degree camera can see in.
    NPC names are made up (Jo and Mr. Tee come from the football field scene). */
-SCENES.push({id:'nurse',name:"School Nurse's Office · Phibun School",th:'ห้องพยาบาล',color:'#DB2777',orbit:true,spawn:[0,3.6,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'nurse',name:"School Nurse's Office",th:'ห้องพยาบาล',color:'#DB2777',orbit:true,spawn:[0,3.6,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'football',at:[11.4,7.5,-Math.PI/2]}],/* the door leads back to the football field */
  build(){const c=mk();
   const WALL=[.95,.95,.96],CAP=[.62,.66,.72],BED=[.96,.96,.98],FRAME=[.62,.66,.72],CURT=[.62,.82,.88];

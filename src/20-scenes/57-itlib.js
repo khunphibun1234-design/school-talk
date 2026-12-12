@@ -1,7 +1,7 @@
 /* ===== Our school: the IT library (2-floor building next to Ratrangsan Hall on the teacher's map; the teacher said students
    borrow and return books, use computers, print and read there at lunch break; a librarian, student helpers and a computer
    staff member work there). Reached through a side door of the hall. Names, shelf letters and the layout are made up. ===== */
-SCENES.push({id:'itlib',name:'IT Library · Phibun School',th:'ห้องสมุด IT',color:'#0284C7',orbit:true,spawn:[0,3.6,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'itlib',name:'IT Library',th:'ห้องสมุด IT',color:'#0284C7',orbit:true,spawn:[0,3.6,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'hall14',at:[8.4,1.7,-Math.PI/2]}],/* the door leads back to the hall */
  build(){const c=mk();
   const WALL=[.95,.96,.97],CAP=[.45,.55,.65],WOOD=[.62,.45,.3],TOP=[.88,.82,.7],BK=[[.75,.2,.2],[.2,.45,.75],[.95,.75,.2],[.2,.6,.4],[.55,.3,.65],[.95,.5,.2]];

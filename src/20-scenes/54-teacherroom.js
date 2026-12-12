@@ -1,7 +1,7 @@
 /* ===== Our school: Teachers' Room (ST-CNT-018 V1.0 + owner-approved corrections, 4 Nov). Reached from the flagpole yard (west side, owner decision D1);
    in-game time 07:45 (D2); no room number. Spots from the spec: A near the entrance (Ms. Kanokwan), B visitor table (Mr. Thanaset),
    C worksheet tray (Lalin), D visitor chairs (Petchara). A made-up worksheet visit: no real teachers, students, rules or records. NPC names are made up. ===== */
-SCENES.push({id:'teacherroom',name:"Teachers' Room · Phibun School",th:'ห้องพักครู',color:'#8B3CF0',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'teacherroom',name:"Teachers' Room",th:'ห้องพักครู',color:'#8B3CF0',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'flagpole',at:[-10.2,-5.6,Math.PI/2]}],/* the door leads back to the flagpole yard (west side) */
  build(){const c=mk();
   const WALL=[.95,.93,.9],CAP=[.45,.32,.62],FL1=[.82,.78,.72],FL2=[.74,.7,.64],WOOD=[.7,.52,.34],WOOD2=[.58,.42,.27],GREY=[.62,.64,.68],DARK=[.15,.15,.18],PAPER=[.98,.98,.95];

@@ -1,6 +1,6 @@
 /* ===== Our school: the school bank (the teacher said it is near the flagpole yard and the dome; students work at the counter
    and a teacher advises them; students go at lunch break 12:30). Names, amounts and the layout are made up. ===== */
-SCENES.push({id:'sbank',name:'School Bank · Phibun School',th:'ธนาคารโรงเรียน',color:'#CA8A04',orbit:true,spawn:[0,3.6,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'sbank',name:'School Bank',th:'ธนาคารโรงเรียน',color:'#CA8A04',orbit:true,spawn:[0,3.6,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'flagpole',at:[10.2,-1.4,-Math.PI/2]}],/* the door leads back to the flagpole yard */
  build(){const c=mk();
   const WALL=[.97,.95,.9],CAP=[.62,.55,.42],WOOD=[.6,.42,.26],TOP=[.86,.8,.68];

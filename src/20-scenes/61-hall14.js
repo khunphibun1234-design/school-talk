@@ -3,7 +3,7 @@
    Inside: a stage with curtains at the front, rows of chairs with a middle aisle. The side and back walls are low
    (cut away) and there is no ceiling, so the 360-degree camera can see inside. The event ("English Day") is made up
    for the game; NPC names are made up. The door at the back leads to the flagpole yard. */
-SCENES.push({id:'hall14',name:'Ratrangsan Hall · Phibun School',th:'หอประชุมราษฎร์รังสรรค์',color:'#7C3AED',orbit:true,spawn:[0,4.2,Math.PI],bounds:[-9.6,9.6,-4.3,8],
+SCENES.push({id:'hall14',name:'Ratrangsan Hall',th:'หอประชุมราษฎร์รังสรรค์',color:'#7C3AED',orbit:true,spawn:[0,4.2,Math.PI],bounds:[-9.6,9.6,-4.3,8],
  exits:[{x0:-1.1,x1:1.1,z0:7.5,z1:8,to:'flagpole',at:[10.4,-10.6,-Math.PI/2]},
   {x0:9.2,x1:9.6,z0:.9,z1:2.5,to:'itlib',at:[4.5,3.6,Math.PI]}],/* the back door leads to the flagpole yard; the right side door leads to the IT library */
  build(){const c=mk();

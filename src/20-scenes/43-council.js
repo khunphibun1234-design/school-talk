@@ -1,7 +1,7 @@
 /* ===== Our school: Student Council Room (ST-CNT-007 V1.0, 3 Nov). Reached from the Building 3 corridor; no room number.
    Spots from the spec: A table near the front (Ms. Rada), B notice board by the door (Tawan), C group discussion table (Baitoey),
    D supply table (Phu). The idea board and practice meeting are made up for the game; NPC names are made up. ===== */
-SCENES.push({id:'council',name:'Student Council Room · Phibun School',th:'ห้องสภานักเรียน',color:'#7C3AED',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'council',name:'Student Council Room',th:'ห้องสภานักเรียน',color:'#7C3AED',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[-6.5,1.6,Math.PI]}],/* the door leads back to the Building 3 corridor (south side) */
  build(){const c=mk();
   const WALL=[.95,.93,.88],CAP=[.62,.5,.36],WOOD=[.62,.44,.28],WOOD2=[.52,.36,.22],CHAIR=[.45,.3,.6],LEG=[.42,.44,.48];

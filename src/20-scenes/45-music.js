@@ -1,7 +1,7 @@
 /* ===== Our school: Music Room (ST-CNT-009 V1.0, 3 Nov). Reached from the Building 3 corridor; no room number.
    Spots from the spec: A teacher desk at the front (Ms. Lalita), B chairs and music stands (Chompoo), C instrument shelves (Earth),
    D Thai instrument display with a ranat (Mek). The practice is made up; the game plays no music. NPC names are made up. ===== */
-SCENES.push({id:'music',name:'Music Room · Phibun School',th:'ห้องดนตรี',color:'#1D4ED8',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'music',name:'Music Room',th:'ห้องดนตรี',color:'#1D4ED8',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[6,-1.6,0]}],/* the door leads back to the Building 3 corridor (north side) */
  build(){const c=mk();
   const WALL=[.94,.92,.88],CAP=[.62,.5,.36],WOOD=[.62,.44,.28],WOOD2=[.5,.34,.2],CHAIR=[.2,.35,.7],LEG=[.3,.3,.32],RED=[.75,.2,.2];

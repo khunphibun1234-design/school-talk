@@ -2,7 +2,7 @@
    Spots from the spec: A garden entrance and safety sign (Mr. Udom), B watering station by small plant beds (Chaba),
    C plant information signs (Jirayu), D compost bin and tool storage (Maprang). A made-up garden activity: no real collection,
    no medicinal or poison claims, never eat plants. NPC names are made up. ===== */
-SCENES.push({id:'garden',name:'School Botanical Garden · Phibun School',th:'สวนพฤกษศาสตร์โรงเรียน',color:'#16A34A',orbit:true,spawn:[0,5.3,Math.PI],bounds:[-8.8,8.8,-6.2,6.2],
+SCENES.push({id:'garden',name:'School Botanical Garden',th:'สวนพฤกษศาสตร์โรงเรียน',color:'#16A34A',orbit:true,spawn:[0,5.3,Math.PI],bounds:[-8.8,8.8,-6.2,6.2],
  exits:[{x0:-1,x1:1,z0:5.9,z1:6.4,to:'football',at:[-11.2,-7.4,0]}],/* the south gate leads back to the football field */
  build(){const c=mk();
   const GRASS=[.42,.66,.32],GRASS2=[.4,.62,.3],PATH=[.82,.78,.68],SOIL=[.42,.3,.2],WOOD=[.6,.42,.26],POST=[.4,.4,.42],LEAF=[.25,.55,.25],DRY=[.62,.45,.22];

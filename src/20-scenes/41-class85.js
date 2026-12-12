@@ -2,7 +2,7 @@
    Reached from the flagpole yard by the path to building 6 (west side); the door at the back right leads out again.
    The side and back walls are low (cut away) so the 360-degree camera can always see inside; the front wall with
    the whiteboard is higher (2.3 m). The lesson is made up for the game; NPC names are made up. */
-SCENES.push({id:'class85',name:'Classroom · Phibun School',th:'ห้องเรียน อาคาร 3',color:'#0F766E',orbit:true,spawn:[4.5,1.8,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'class85',name:'Classroom',th:'ห้องเรียน อาคาร 3',color:'#0F766E',orbit:true,spawn:[4.5,1.8,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[-9,-1.6,0]}],/* the classroom door leads back to the Building 3 corridor (3 Nov) */
  build(){const c=mk();
   const WALL=[.93,.9,.82],CAP=[.62,.5,.36],DESK=[.86,.72,.5],LEG=[.42,.44,.48],CHAIR=[.25,.45,.7];

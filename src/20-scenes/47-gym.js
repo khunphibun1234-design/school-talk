@@ -1,7 +1,7 @@
 /* ===== Our school: School Gym (ST-CNT-011 V1.0, 4 Nov). Reached from the Football Field (north-east path, owner decision 3 Nov).
    Spots from the spec: warm-up area (Ms. Kesinee), badminton equipment shelf (Jom), next to the court (Namsai), equipment return rack (Korn).
    The badminton club is made up for the game; NPC names are made up. Low side walls so the 360-degree camera can see in. ===== */
-SCENES.push({id:'gym',name:'School Gym · Phibun School',th:'โรงยิม',color:'#1D4ED8',orbit:true,spawn:[7.6,3.2,-Math.PI/2],bounds:[-8.8,8.8,-6.2,6.2],
+SCENES.push({id:'gym',name:'School Gym',th:'โรงยิม',color:'#1D4ED8',orbit:true,spawn:[7.6,3.2,-Math.PI/2],bounds:[-8.8,8.8,-6.2,6.2],
  exits:[{x0:8.5,x1:9.2,z0:2.2,z1:4.2,to:'football',at:[11,-7.5,-Math.PI/2]}],/* the east door leads back to the football field */
  build(){const c=mk();
   const WALL=[.93,.92,.88],CAP=[.55,.6,.7],WOOD=[.84,.66,.42],WOOD2=[.78,.6,.37],LINE=[.97,.96,.92],GREEN=[.2,.55,.4],MAT=[.25,.45,.8],SHELF=[.6,.62,.66];

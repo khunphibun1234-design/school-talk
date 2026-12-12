@@ -794,7 +794,7 @@ button.hubfree.on{border:2px solid #C2410C;background:#fff7ed;color:#9a3412;curs
 .th1{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}.th1 h1{font-size:1.9rem}
 .tplaces{position:absolute;right:10px;top:58px;background:#fff;color:#222;border:0;border-radius:8px;padding:6px 10px;min-height:40px;font-weight:700;font-size:.85rem;box-shadow:0 2px 6px #0004}.tplaces small{display:block;font-size:.7rem;font-weight:400}
 .town .thint{top:106px}
-.tplace{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:2px solid var(--c);border-radius:10px;padding:10px 12px;min-height:48px;color:var(--ink)}.tplace b{color:var(--c)}.tplace .tpn{margin-left:auto;font-weight:800;color:#8a5a00}
+.tplace{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:2px solid var(--c);border-radius:10px;padding:10px 12px;min-height:48px;color:var(--ink)}.tplace b{color:var(--c)}.tplace .tpn{margin-left:auto;font-weight:800;color:#8a5a00;white-space:nowrap;flex:none}
 .sheetbg{z-index:90}
 .tsub{margin:16px 2px 6px;font-size:1rem}.tsub small{display:block;font-size:.75rem;font-weight:400}.ttabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ttab{flex:1;min-width:0;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:6px 4px;font-weight:700;font-size:.8rem;line-height:1.2;min-height:48px}.ttab small{display:block;font-size:.7rem;font-weight:400}.ttab.on{border-color:var(--pen);background:var(--pen-bg);color:var(--pen)}
 .pn.sm{font-size:13px}
@@ -982,7 +982,7 @@ function vcKey(text,slow){const s=(slow?'s|':'n|')+String(text).replace(/\s+/g,'
   for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
   h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
   return(4294967296*(2097151&h2)+(h1>>>0)).toString(16)}
-const BUILD='20261212l';/* bump when voice files change: it forces browsers to fetch the new files together */
+const BUILD='20261212o';/* bump when voice files change: it forces browsers to fetch the new files together */
 try{fetch('voice/index.json?v='+BUILD).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.clips&&j.bundles)VC.idx=j}).catch(e=>{VC.err='index: '+e})}catch(e){}
 /* One shared <audio> element (works with the iPhone silent switch). It is "unlocked" by the first tap. */
 function vcEl(){try{if(!VC.el){VC.el=new Audio();VC.el.preload='auto';VC.el.setAttribute('playsinline','')}
@@ -2366,7 +2366,7 @@ SCENES.push({id:'localfood',name:'Ubon Local Food',th:'อาหารอุบ�
    Seen from the road, the sign is on the RIGHT and Gate 1 on the LEFT, as at the real school (teacher's correction, 28 Oct 2569).
    The build code below is written the other way round and then flipped with mirrorWorld();
    the decals and NPCs below already use the final (flipped) x values. */
-SCENES.push({id:'gate1',name:'School Gate 1 · Phibun School',th:'ประตู 1 โรงเรียนพิบูลมังสาหาร',color:'#23407A',orbit:true,
+SCENES.push({id:'gate1',name:'School Gate 1',th:'ประตู 1 โรงเรียนพิบูลมังสาหาร',color:'#23407A',orbit:true,
  exits:[{x0:-10,x1:-4,z0:-9.2,z1:-8.25,to:'flagpole',at:[0,6.6,Math.PI]},/* walk to the back of the school yard to reach the dome: arrive on the front walkway, facing the flagpole */
   {x0:-7.7,x1:-4.3,z0:10.6,z1:11.2,to:'market2',at:[0,1.4,0]}],/* cross on the zebra crossing to reach the street market */
 spawn:[1,4.6,Math.PI],bounds:[-12.4,12.4,-9,11.2],
@@ -2468,7 +2468,7 @@ spawn:[1,4.6,Math.PI],bounds:[-12.4,12.4,-9,11.2],
    building 6 (3 floors, brown hip roof, corridors facing the dome) runs alongside it.
    Here the camera looks north: the flagpole is in front, the dome and the lines of students behind it.
    Walk out on the east path to go back to Gate 1. NPC names are made up. */
-SCENES.push({id:'flagpole',name:'Multipurpose Dome · Phibun School',th:'โดมอเนกประสงค์',color:'#B91C1C',orbit:true,spawn:[0,6.6,Math.PI],bounds:[-12.4,12.4,-12,9],
+SCENES.push({id:'flagpole',name:'Multipurpose Dome',th:'โดมอเนกประสงค์',color:'#B91C1C',orbit:true,spawn:[0,6.6,Math.PI],bounds:[-12.4,12.4,-12,9],
  exits:[{x0:-1.6,x1:1.6,z0:8.3,z1:9.2,to:'gate1',at:[-7,-7.4,0]},
   {x0:-12.4,x1:-11.6,z0:-.5,z1:1.3,to:'b3hall',at:[-11.4,0,Math.PI/2]},
   {x0:-2.7,x1:-.3,z0:-12,z1:-11.75,to:'canteen',at:[7.8,3.2,-Math.PI/2]},/* back of the dome (between two posts): to the canteen */
@@ -2573,7 +2573,7 @@ function doorPlate(d,back){const soon=!d.to,z=d.side*3.05-d.side*.13+(back?d.sid
   let f=soon?34:40;g.font="700 "+f+"px Anuphan, sans-serif";while(g.measureText(d.en).width>W*.88&&f>20){f-=2;g.font="700 "+f+"px Anuphan, sans-serif"}g.fillText(d.en,W/2,H*(soon?.27:.34));
   f=soon?26:30;g.font="600 "+f+"px Anuphan, 'Noto Sans Thai', sans-serif";while(g.measureText(d.th).width>W*.88&&f>16){f-=2;g.font="600 "+f+"px Anuphan, 'Noto Sans Thai', sans-serif"}g.fillStyle='#e9f5ec';g.fillText(d.th,W/2,H*(soon?.56:.7));
   if(soon){g.fillStyle='#FFD23F';g.font="700 20px Anuphan, 'Noto Sans Thai', sans-serif";g.fillText('Coming soon · เร็ว ๆ นี้',W/2,H*.84)}}}}
-SCENES.push({id:'b3hall',hub:true,name:'Building 3 Corridor · Phibun School',th:'ทางเดินอาคาร 3',color:'#475569',orbit:true,spawn:[-11.4,0,Math.PI/2],bounds:[-12.6,12.6,-2.5,2.5],
+SCENES.push({id:'b3hall',hub:true,name:'Building 3 Corridor',th:'ทางเดินอาคาร 3',color:'#475569',orbit:true,spawn:[-11.4,0,Math.PI/2],bounds:[-12.6,12.6,-2.5,2.5],
  exits:[{x0:-12.6,x1:-12.2,z0:-1.6,z1:1.6,to:'flagpole',at:[-10.8,.4,Math.PI/2]},
   ...B3DOORS.filter(d=>d.to).map(d=>({x0:d.x-.7,x1:d.x+.7,z0:d.side<0?-2.5:2.2,z1:d.side<0?-2.2:2.5,to:d.to,at:[4.5,3.4,Math.PI]}))],
  build(){const c=mk();
@@ -2626,7 +2626,7 @@ SCENES.push({id:'b3hall',hub:true,name:'Building 3 Corridor · Phibun School',th
    Reached from the flagpole yard by the path to building 6 (west side); the door at the back right leads out again.
    The side and back walls are low (cut away) so the 360-degree camera can always see inside; the front wall with
    the whiteboard is higher (2.3 m). The lesson is made up for the game; NPC names are made up. */
-SCENES.push({id:'class85',name:'Classroom · Phibun School',th:'ห้องเรียน อาคาร 3',color:'#0F766E',orbit:true,spawn:[4.5,1.8,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'class85',name:'Classroom',th:'ห้องเรียน อาคาร 3',color:'#0F766E',orbit:true,spawn:[4.5,1.8,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[-9,-1.6,0]}],/* the classroom door leads back to the Building 3 corridor (3 Nov) */
  build(){const c=mk();
   const WALL=[.93,.9,.82],CAP=[.62,.5,.36],DESK=[.86,.72,.5],LEG=[.42,.44,.48],CHAIR=[.25,.45,.7];
@@ -2690,7 +2690,7 @@ SCENES.push({id:'class85',name:'Classroom · Phibun School',th:'ห้องเ�
    Spots from the spec: A demonstration table (Ms. Dara), B equipment cabinet on the left wall (Mr. Kiet),
    C experiment table row 1 (Nicha), D experiment table row 3 (Tonkla). Only water, a leaf and simple equipment.
    Low side and back walls (cut away) so the 360-degree camera can see inside. NPC names are made up. ===== */
-SCENES.push({id:'scilab',name:'Science Lab · Phibun School',th:'ห้องปฏิบัติการวิทยาศาสตร์',color:'#EA580C',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'scilab',name:'Science Lab',th:'ห้องปฏิบัติการวิทยาศาสตร์',color:'#EA580C',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[1,-1.6,0]}],/* the door leads back to the Building 3 corridor */
  build(){const c=mk();
   const WALL=[.93,.92,.88],CAP=[.62,.5,.36],TOP=[.2,.22,.25],BODY=[.86,.86,.82],STOOL=[.3,.5,.72],GLASS=[.72,.88,.95];
@@ -2758,7 +2758,7 @@ SCENES.push({id:'scilab',name:'Science Lab · Phibun School',th:'ห้องป
 /* ===== Our school: Student Council Room (ST-CNT-007 V1.0, 3 Nov). Reached from the Building 3 corridor; no room number.
    Spots from the spec: A table near the front (Ms. Rada), B notice board by the door (Tawan), C group discussion table (Baitoey),
    D supply table (Phu). The idea board and practice meeting are made up for the game; NPC names are made up. ===== */
-SCENES.push({id:'council',name:'Student Council Room · Phibun School',th:'ห้องสภานักเรียน',color:'#7C3AED',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'council',name:'Student Council Room',th:'ห้องสภานักเรียน',color:'#7C3AED',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[-6.5,1.6,Math.PI]}],/* the door leads back to the Building 3 corridor (south side) */
  build(){const c=mk();
   const WALL=[.95,.93,.88],CAP=[.62,.5,.36],WOOD=[.62,.44,.28],WOOD2=[.52,.36,.22],CHAIR=[.45,.3,.6],LEG=[.42,.44,.48];
@@ -2827,7 +2827,7 @@ SCENES.push({id:'council',name:'Student Council Room · Phibun School',th:'ห�
 /* ===== Our school: English Language Lab (ST-CNT-008 V1.0, 3 Nov). Reached from the Building 3 corridor; no room number.
    Spots from the spec: A listening station at the front (Ms. Narin), B headphone shelf (Faii), C pair-speaking desk (Oat),
    D recording and playback station (Yuii). Recording is a made-up lesson context: the game does not record voice. NPC names are made up. ===== */
-SCENES.push({id:'englab',name:'English Language Lab · Phibun School',th:'ห้องปฏิบัติการภาษาอังกฤษ',color:'#D97706',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'englab',name:'English Language Lab',th:'ห้องปฏิบัติการภาษาอังกฤษ',color:'#D97706',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[-4,-1.6,0]}],/* the door leads back to the Building 3 corridor (north side) */
  build(){const c=mk();
   const WALL=[.95,.93,.86],CAP=[.62,.5,.36],DESK=[.9,.88,.82],BODY=[.7,.72,.75],SCR=[.12,.14,.18],GLOW=[.45,.7,.95],PART=[.98,.8,.35],CHAIR=[.2,.3,.45];
@@ -2891,7 +2891,7 @@ SCENES.push({id:'englab',name:'English Language Lab · Phibun School',th:'ห้
 /* ===== Our school: Music Room (ST-CNT-009 V1.0, 3 Nov). Reached from the Building 3 corridor; no room number.
    Spots from the spec: A teacher desk at the front (Ms. Lalita), B chairs and music stands (Chompoo), C instrument shelves (Earth),
    D Thai instrument display with a ranat (Mek). The practice is made up; the game plays no music. NPC names are made up. ===== */
-SCENES.push({id:'music',name:'Music Room · Phibun School',th:'ห้องดนตรี',color:'#1D4ED8',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'music',name:'Music Room',th:'ห้องดนตรี',color:'#1D4ED8',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[6,-1.6,0]}],/* the door leads back to the Building 3 corridor (north side) */
  build(){const c=mk();
   const WALL=[.94,.92,.88],CAP=[.62,.5,.36],WOOD=[.62,.44,.28],WOOD2=[.5,.34,.2],CHAIR=[.2,.35,.7],LEG=[.3,.3,.32],RED=[.75,.2,.2];
@@ -2961,7 +2961,7 @@ SCENES.push({id:'music',name:'Music Room · Phibun School',th:'ห้องด�
 /* ===== Our school: Art Room (ST-CNT-010 V1.0, 3 Nov). Reached from the Building 3 corridor; no room number.
    Spots from the spec: A teacher demonstration table (Ms. Pailin), B supplies shelf and materials table (Khaohom),
    C group poster workspace (Punpun), D wash-up sink and finished-work area (Praewa). The school-garden poster is made up. NPC names are made up. ===== */
-SCENES.push({id:'art',name:'Art Room · Phibun School',th:'ห้องศิลปะ',color:'#15803D',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'art',name:'Art Room',th:'ห้องศิลปะ',color:'#15803D',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[11,-1.6,0]}],/* the door leads back to the Building 3 corridor (north side, east end) */
  build(){const c=mk();
   const WALL=[.96,.94,.9],CAP=[.62,.5,.36],WOOD=[.66,.48,.3],WOOD2=[.54,.38,.24],STOOL=[.95,.55,.2],LEG=[.35,.35,.37];
@@ -3035,7 +3035,7 @@ SCENES.push({id:'art',name:'Art Room · Phibun School',th:'ห้องศิล
 /* ===== Our school: School Gym (ST-CNT-011 V1.0, 4 Nov). Reached from the Football Field (north-east path, owner decision 3 Nov).
    Spots from the spec: warm-up area (Ms. Kesinee), badminton equipment shelf (Jom), next to the court (Namsai), equipment return rack (Korn).
    The badminton club is made up for the game; NPC names are made up. Low side walls so the 360-degree camera can see in. ===== */
-SCENES.push({id:'gym',name:'School Gym · Phibun School',th:'โรงยิม',color:'#1D4ED8',orbit:true,spawn:[7.6,3.2,-Math.PI/2],bounds:[-8.8,8.8,-6.2,6.2],
+SCENES.push({id:'gym',name:'School Gym',th:'โรงยิม',color:'#1D4ED8',orbit:true,spawn:[7.6,3.2,-Math.PI/2],bounds:[-8.8,8.8,-6.2,6.2],
  exits:[{x0:8.5,x1:9.2,z0:2.2,z1:4.2,to:'football',at:[11,-7.5,-Math.PI/2]}],/* the east door leads back to the football field */
  build(){const c=mk();
   const WALL=[.93,.92,.88],CAP=[.55,.6,.7],WOOD=[.84,.66,.42],WOOD2=[.78,.6,.37],LINE=[.97,.96,.92],GREEN=[.2,.55,.4],MAT=[.25,.45,.8],SHELF=[.6,.62,.66];
@@ -3107,7 +3107,7 @@ SCENES.push({id:'gym',name:'School Gym · Phibun School',th:'โรงยิม'
 /* ===== Our school: Guidance Room (ST-CNT-012 V1.0, 4 Nov). Reached from the Building 3 corridor (south-side door); no room number.
    Spots from the spec: A study-planning desk (Ms. Thipawan), B club information board (Bright), C careers poster stand (Saimai),
    D goal-planning table (Nuea). Everyday, positive practice only: not counselling. Clubs and jobs are made up. NPC names are made up. ===== */
-SCENES.push({id:'guidance',name:'Guidance Room · Phibun School',th:'ห้องแนะแนว',color:'#7C3AED',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'guidance',name:'Guidance Room',th:'ห้องแนะแนว',color:'#7C3AED',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[-1.5,1.6,Math.PI]}],/* the door leads back to the Building 3 corridor (south side) */
  build(){const c=mk();
   const WALL=[.96,.94,.9],CAP=[.62,.5,.36],WOOD=[.7,.52,.34],WOOD2=[.58,.42,.27],CHAIR=[.45,.35,.7],BOARD=[.82,.67,.45],LEG=[.4,.4,.42];
@@ -3180,7 +3180,7 @@ SCENES.push({id:'guidance',name:'Guidance Room · Phibun School',th:'ห้อ�
    Spots from the spec: A garden entrance and safety sign (Mr. Udom), B watering station by small plant beds (Chaba),
    C plant information signs (Jirayu), D compost bin and tool storage (Maprang). A made-up garden activity: no real collection,
    no medicinal or poison claims, never eat plants. NPC names are made up. ===== */
-SCENES.push({id:'garden',name:'School Botanical Garden · Phibun School',th:'สวนพฤกษศาสตร์โรงเรียน',color:'#16A34A',orbit:true,spawn:[0,5.3,Math.PI],bounds:[-8.8,8.8,-6.2,6.2],
+SCENES.push({id:'garden',name:'School Botanical Garden',th:'สวนพฤกษศาสตร์โรงเรียน',color:'#16A34A',orbit:true,spawn:[0,5.3,Math.PI],bounds:[-8.8,8.8,-6.2,6.2],
  exits:[{x0:-1,x1:1,z0:5.9,z1:6.4,to:'football',at:[-11.2,-7.4,0]}],/* the south gate leads back to the football field */
  build(){const c=mk();
   const GRASS=[.42,.66,.32],GRASS2=[.4,.62,.3],PATH=[.82,.78,.68],SOIL=[.42,.3,.2],WOOD=[.6,.42,.26],POST=[.4,.4,.42],LEAF=[.25,.55,.25],DRY=[.62,.45,.22];
@@ -3248,7 +3248,7 @@ SCENES.push({id:'garden',name:'School Botanical Garden · Phibun School',th:'ส
    Spots from the spec: A receiving desk by the entrance (Ms. Busaba), B found-item hand-in counter (Khem),
    C found box beside the desk (Duen), D label and return shelf (Tula). Honest returns only: no money, phones or personal details.
    NPC names are made up. ===== */
-SCENES.push({id:'lostfound',name:'Lost and Found · Phibun School',th:'จุดรับแจ้งของหาย',color:'#14A86B',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'lostfound',name:'Lost and Found',th:'จุดรับแจ้งของหาย',color:'#14A86B',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[8.5,1.6,Math.PI]}],/* the door leads back to the Building 3 corridor (south side) */
  build(){const c=mk();
   const WALL=[.95,.95,.9],CAP=[.4,.55,.45],WOOD=[.7,.52,.34],WOOD2=[.58,.42,.27],LEG=[.4,.4,.42],SHELF=[.62,.66,.72];
@@ -3321,7 +3321,7 @@ SCENES.push({id:'lostfound',name:'Lost and Found · Phibun School',th:'จุด
    "PM" is kept as a name only. Spots from the spec: A teacher review desk by the door (Ms. Varee), B camera and tripod in the photo studio (Bam),
    C meeting/script table (Tida), D recording booth with the microphone (Hansa). Look redesigned 5 Nov from the teacher's pictures. A made-up practice news clip about recycling:
    no real camera or recording feature, no real people, apps or brands. NPC names are made up. ===== */
-SCENES.push({id:'pmstudio',name:'PM Studio · Phibun School',th:'ห้องสตูดิโอสื่อสร้างสรรค์',color:'#1E7BFF',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'pmstudio',name:'PM Studio',th:'ห้องสตูดิโอสื่อสร้างสรรค์',color:'#1E7BFF',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[3.5,1.6,Math.PI]}],/* the door leads back to the Building 3 corridor (south side) */
  build(){const c=mk();
   /* 5 Nov redesign from the teacher's six pictures: red, charcoal and grey felt panels, light oak desks, grey terrazzo floor.
@@ -3441,7 +3441,7 @@ SCENES.push({id:'pmstudio',name:'PM Studio · Phibun School',th:'ห้องส
    Pay at ONE counter: cash (Ms. Sasithorn, fifty-baht note, change 20) OR simulated QR (Ms. Phimlada, check shop name and amount).
    Both sellers are shop operators (not teachers); Chayut and Teeraphat are student customers. No real payment, camera, bank,
    app or brand; no school seal. Reached from the flagpole yard near the School Bank (owner decision A). NPC names are made up. ===== */
-SCENES.push({id:'coop',name:'P.M. School Welfare Shop · Phibun School',th:'ร้านค้าสวัสดิการโรงเรียน',color:'#C81E1E',orbit:true,
+SCENES.push({id:'coop',name:'P.M. School Welfare Shop',th:'ร้านค้าสวัสดิการโรงเรียน',color:'#C81E1E',orbit:true,
  choice:{group:['sasithorncp','phimladacp'],budget:50,price:{sasithorncp:30,phimladacp:30},need:{sasithorncp:['chayutcp'],phimladacp:['chayutcp'],teeraphatcp:['meal']},
   msg:{start:["Choose one notebook and one pen before paying.", "เลือกสมุด 1 เล่มและปากกา 1 ด้ามก่อนชำระเงิน"],other:["You have already paid at the other counter.", "เธอชำระเงินที่เคาน์เตอร์อีกฝั่งแล้ว"],sasithorncp:["Please choose your supplies first.", "กรุณาเลือกเครื่องเขียนก่อน"],phimladacp:["Please choose your supplies first.", "กรุณาเลือกเครื่องเขียนก่อน"],teeraphatcp:["Please pay before talking to your friend.", "กรุณาชำระเงินก่อนคุยกับเพื่อน"],
    done:["Purchase complete! You have twenty baht left.", "ซื้อสำเร็จ เหลือเงิน 20 บาท"],again:["Play again with the other payment method?", "เล่นอีกครั้งโดยเลือกวิธีชำระเงินอีกแบบไหม"]}},spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
@@ -3513,7 +3513,7 @@ SCENES.push({id:'coop',name:'P.M. School Welfare Shop · Phibun School',th:'ร�
    player stays on the pool deck and nobody is in the water (D4 of 4 Nov). Spots from the spec: A pool safety sign (Ms. Benjamas),
    B changing-area entrance (Prawin), C bench with equipment (Arisa), D pool deck beside the adult station (Natdanai).
    No drowning, rescue or medical content. NPC names are made up. ===== */
-SCENES.push({id:'pool',name:'School Swimming Pool · Phibun School',th:'สระว่ายน้ำโรงเรียน',color:'#0E9FB3',orbit:true,spawn:[0,5.3,Math.PI],bounds:[-8.8,8.8,-6.2,6.2],
+SCENES.push({id:'pool',name:'School Swimming Pool',th:'สระว่ายน้ำโรงเรียน',color:'#0E9FB3',orbit:true,spawn:[0,5.3,Math.PI],bounds:[-8.8,8.8,-6.2,6.2],
  exits:[{x0:-1,x1:1,z0:5.9,z1:6.4,to:'football',at:[3.5,-7.4,0]}],/* the south gate leads back to the football field */
  build(){const c=mk();
   const DECK=[.86,.84,.8],DECK2=[.82,.8,.76],TILE=[.95,.96,.97],WATER=[.35,.72,.9],WATER2=[.25,.62,.85],WALL=[.94,.95,.96],POST=[.5,.52,.56],WOOD=[.62,.45,.3];
@@ -3578,7 +3578,7 @@ SCENES.push({id:'pool',name:'School Swimming Pool · Phibun School',th:'สร�
 /* ===== Our school: Teachers' Room (ST-CNT-018 V1.0 + owner-approved corrections, 4 Nov). Reached from the flagpole yard (west side, owner decision D1);
    in-game time 07:45 (D2); no room number. Spots from the spec: A near the entrance (Ms. Kanokwan), B visitor table (Mr. Thanaset),
    C worksheet tray (Lalin), D visitor chairs (Petchara). A made-up worksheet visit: no real teachers, students, rules or records. NPC names are made up. ===== */
-SCENES.push({id:'teacherroom',name:"Teachers' Room · Phibun School",th:'ห้องพักครู',color:'#8B3CF0',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'teacherroom',name:"Teachers' Room",th:'ห้องพักครู',color:'#8B3CF0',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'flagpole',at:[-10.2,-5.6,Math.PI/2]}],/* the door leads back to the flagpole yard (west side) */
  build(){const c=mk();
   const WALL=[.95,.93,.9],CAP=[.45,.32,.62],FL1=[.82,.78,.72],FL2=[.74,.7,.64],WOOD=[.7,.52,.34],WOOD2=[.58,.42,.27],GREY=[.62,.64,.68],DARK=[.15,.15,.18],PAPER=[.98,.98,.95];
@@ -3642,7 +3642,7 @@ SCENES.push({id:'teacherroom',name:"Teachers' Room · Phibun School",th:'ห้�
 /* ===== Our school: Academic Affairs Room (ST-CNT-019 V1.0 + owner-approved corrections, 4 Nov). Reached from the flagpole yard (west side, owner decision D1);
    in-game time 12:45 (D2); no room number. Spots from the spec: A front service counter (Ms. Wilasinee), B timetable notice (Darin),
    C form table (Phakphum), D waiting area (Orasa). A made-up timetable and blank practice form only: no real exams, scores or records. NPC names are made up. ===== */
-SCENES.push({id:'academic',name:'Academic Affairs Room · Phibun School',th:'ห้องบริหารงานวิชาการ',color:'#F0365A',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'academic',name:'Academic Affairs Room',th:'ห้องบริหารงานวิชาการ',color:'#F0365A',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'flagpole',at:[-10.2,4,Math.PI/2]}],/* the door leads back to the flagpole yard (west side) */
  build(){const c=mk();
   const WALL=[.95,.94,.92],CAP=[.62,.18,.28],FL1=[.8,.82,.86],FL2=[.72,.74,.8],WOOD=[.7,.52,.34],WOOD2=[.58,.42,.27],GREY=[.62,.64,.68],DARK=[.15,.15,.18],PAPER=[.98,.98,.95];
@@ -3795,7 +3795,7 @@ const DT3=ex=>Object.assign(TT('','',"Yes, that's right. How much is it?","Yes, 
 /* worked examples for the stored text */
 const SHX={rice:{items:[{id:'rice_reg',q:1}],total:25,method:'cash',given:50,change:25},noodle:{items:[{id:'noodle_soup',q:1}],total:25,method:'qr',given:25,change:0},
  drinks:{items:[{id:'water',q:1}],total:5,method:'cash',given:5,change:0},bow:{items:[{id:'rice_reg',q:1},{id:'water',q:1}],grand:30,left:20,budget:50,methods:{cash:true,qr:false}}};
-SCENES.push({id:'canteen',name:'School Canteen · Phibun School',th:'โรงอาหาร 60 ปี',color:'#C2410C',orbit:true,
+SCENES.push({id:'canteen',name:'School Canteen',th:'โรงอาหาร 60 ปี',color:'#C2410C',orbit:true,
  /* ST-CNT-004 V1.2 choice-based lunch: pick ONE food seller (rice OR noodle), then water, then Bow = 3/3.
     budget/prices are game prices from the teacher; money left is worked out from what was bought (never stored). */
  shop:{budget:50,keep:5,max:5,legacy:{rice:'rice_reg',noodle:'noodle_soup',drinks:'water'},
@@ -3872,7 +3872,7 @@ SCENES.push({id:'canteen',name:'School Canteen · Phibun School',th:'โรง�
 /* ===== Our school: the IT library (2-floor building next to Ratrangsan Hall on the teacher's map; the teacher said students
    borrow and return books, use computers, print and read there at lunch break; a librarian, student helpers and a computer
    staff member work there). Reached through a side door of the hall. Names, shelf letters and the layout are made up. ===== */
-SCENES.push({id:'itlib',name:'IT Library · Phibun School',th:'ห้องสมุด IT',color:'#0284C7',orbit:true,spawn:[0,3.6,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'itlib',name:'IT Library',th:'ห้องสมุด IT',color:'#0284C7',orbit:true,spawn:[0,3.6,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'hall14',at:[8.4,1.7,-Math.PI/2]}],/* the door leads back to the hall */
  build(){const c=mk();
   const WALL=[.95,.96,.97],CAP=[.45,.55,.65],WOOD=[.62,.45,.3],TOP=[.88,.82,.7],BK=[[.75,.2,.2],[.2,.45,.75],[.95,.75,.2],[.2,.6,.4],[.55,.3,.65],[.95,.5,.2]];
@@ -3938,7 +3938,7 @@ SCENES.push({id:'itlib',name:'IT Library · Phibun School',th:'ห้องส�
 
 /* ===== Our school: the school bank (the teacher said it is near the flagpole yard and the dome; students work at the counter
    and a teacher advises them; students go at lunch break 12:30). Names, amounts and the layout are made up. ===== */
-SCENES.push({id:'sbank',name:'School Bank · Phibun School',th:'ธนาคารโรงเรียน',color:'#CA8A04',orbit:true,spawn:[0,3.6,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'sbank',name:'School Bank',th:'ธนาคารโรงเรียน',color:'#CA8A04',orbit:true,spawn:[0,3.6,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'flagpole',at:[10.2,-1.4,-Math.PI/2]}],/* the door leads back to the flagpole yard */
  build(){const c=mk();
   const WALL=[.97,.95,.9],CAP=[.62,.55,.42],WOOD=[.6,.42,.26],TOP=[.86,.8,.68];
@@ -3999,7 +3999,7 @@ SCENES.push({id:'sbank',name:'School Bank · Phibun School',th:'ธนาคา�
    "ศาลาสนามฟุตบอล" = long shelter with a green roof on the west side of the field) =====
    Shortened to fit a phone: pitch with goals and lines, a red track around it, the green-roof shelter with steps.
    Enter from the flagpole yard at the south-west corner. NPC names are made up. */
-SCENES.push({id:'football',name:'Football Field · Phibun School',th:'สนามฟุตบอล',color:'#15803D',orbit:true,spawn:[-15.4,7.5,Math.PI/2],bounds:[-17,13.4,-9.4,9.4],
+SCENES.push({id:'football',name:'Football Field',th:'สนามฟุตบอล',color:'#15803D',orbit:true,spawn:[-15.4,7.5,Math.PI/2],bounds:[-17,13.4,-9.4,9.4],
  exits:[{x0:-17,x1:-16.4,z0:6.5,z1:8.5,to:'flagpole',at:[9.4,3.3,-Math.PI/2]},
   {x0:12.8,x1:13.4,z0:6.6,z1:8.4,to:'nurse',at:[0,3.6,Math.PI]},/* south-east path: to the nurse's room */
   {x0:12.8,x1:13.4,z0:-8.4,z1:-6.6,to:'gym',at:[7.6,3.2,-Math.PI/2]},/* north-east path: to the school gym (4 Nov) */
@@ -4069,7 +4069,7 @@ SCENES.push({id:'football',name:'Football Field · Phibun School',th:'สนา�
    Follows the football field story: Jo hurt his ankle, the player brings him here. Reached from the football field
    (south-east path); the door at the back leads back there. Low side/back walls so the 360-degree camera can see in.
    NPC names are made up (Jo and Mr. Tee come from the football field scene). */
-SCENES.push({id:'nurse',name:"School Nurse's Office · Phibun School",th:'ห้องพยาบาล',color:'#DB2777',orbit:true,spawn:[0,3.6,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'nurse',name:"School Nurse's Office",th:'ห้องพยาบาล',color:'#DB2777',orbit:true,spawn:[0,3.6,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'football',at:[11.4,7.5,-Math.PI/2]}],/* the door leads back to the football field */
  build(){const c=mk();
   const WALL=[.95,.95,.96],CAP=[.62,.66,.72],BED=[.96,.96,.98],FRAME=[.62,.66,.72],CURT=[.62,.82,.88];
@@ -4126,7 +4126,7 @@ SCENES.push({id:'nurse',name:"School Nurse's Office · Phibun School",th:'ห้
    Inside: a stage with curtains at the front, rows of chairs with a middle aisle. The side and back walls are low
    (cut away) and there is no ceiling, so the 360-degree camera can see inside. The event ("English Day") is made up
    for the game; NPC names are made up. The door at the back leads to the flagpole yard. */
-SCENES.push({id:'hall14',name:'Ratrangsan Hall · Phibun School',th:'หอประชุมราษฎร์รังสรรค์',color:'#7C3AED',orbit:true,spawn:[0,4.2,Math.PI],bounds:[-9.6,9.6,-4.3,8],
+SCENES.push({id:'hall14',name:'Ratrangsan Hall',th:'หอประชุมราษฎร์รังสรรค์',color:'#7C3AED',orbit:true,spawn:[0,4.2,Math.PI],bounds:[-9.6,9.6,-4.3,8],
  exits:[{x0:-1.1,x1:1.1,z0:7.5,z1:8,to:'flagpole',at:[10.4,-10.6,-Math.PI/2]},
   {x0:9.2,x1:9.6,z0:.9,z1:2.5,to:'itlib',at:[4.5,3.6,Math.PI]}],/* the back door leads to the flagpole yard; the right side door leads to the IT library */
  build(){const c=mk();
@@ -4192,7 +4192,7 @@ SCENES.push({id:'hall14',name:'Ratrangsan Hall · Phibun School',th:'หอป�
    Moved out of the Gate 1 scene: the same four stalls and sellers (same dialogue), now on their own.
    The road and the school fence are at the back (north); cross on the zebra crossing to go back to Gate 1.
    Stalls, menu and prices are made up for the game; NPC names are made up. */
-SCENES.push({id:'market2',name:'Street Market · Phibun School',th:'ตลาดหน้าโรงเรียน (หลังเลิกเรียน)',color:'#EA580C',orbit:true,spawn:[0,1.4,0],bounds:[-12.4,12.4,-1.4,8.6],
+SCENES.push({id:'market2',name:'Street Market',th:'ตลาดหน้าโรงเรียน (หลังเลิกเรียน)',color:'#EA580C',orbit:true,spawn:[0,1.4,0],bounds:[-12.4,12.4,-1.4,8.6],
  exits:[{x0:-1.6,x1:1.6,z0:-1.4,z1:-.8,to:'gate1',at:[-6,4.4,Math.PI]}],/* the zebra crossing leads back to Gate 1 */
  build(){const c=mk();
   const CREAM=[.94,.9,.82],CAP=[.18,.37,.66],Z=1.6;
@@ -5718,8 +5718,8 @@ function tabBar(){return el('div',{class:'ttabs sxtabs',role:'tablist','aria-lab
    sxIcon(id,'sxti'),el('span',{class:'sxtn'},en,el('small',{class:'th'},th)),el('span',{class:'sxct'},dn+'/'+n))}))}
 function placesSheet(pick){
  const body=el('div',{class:'sheet card stack',role:'dialog','aria-label':'Places'},
-  el('div',{class:'row'},el('h2',{},'Go to\u2063ไปที่'),el('button',{class:'tx',type:'button','aria-label':'Close',onclick:()=>bg.remove()},'×')),
-  PLAYS().map(s=>el('button',{class:'tplace',type:'button',style:'--c:'+s.color,onclick:()=>{bg.remove();pick(s)}},el('b',{},s.name),el('span',{},s.th),el('span',{class:'tpn'},'★ '+doneCount(s.id)+' / '+nTotal(s)))));
+  el('div',{class:'row'},el('h2',{},'Go to'),el('button',{class:'tx',type:'button','aria-label':'Close',onclick:()=>bg.remove()},'×')),
+  PLAYS().map(s=>el('button',{class:'tplace',type:'button',style:'--c:'+s.color,onclick:()=>{bg.remove();pick(s)}},el('b',{},s.name),el('span',{class:'tpn'},'★ '+doneCount(s.id)+' / '+nTotal(s)))));
  const bg=el('div',{class:'sheetbg',onclick:e=>{if(e.target===bg)bg.remove()}},body);document.body.append(bg)}
 /* ---------- review phrases (uses only what is saved on this phone; nothing is sent) ---------- */
 function reviewRounds(){

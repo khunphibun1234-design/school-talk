@@ -718,8 +718,8 @@ function tabBar(){return el('div',{class:'ttabs sxtabs',role:'tablist','aria-lab
    sxIcon(id,'sxti'),el('span',{class:'sxtn'},en,el('small',{class:'th'},th)),el('span',{class:'sxct'},dn+'/'+n))}))}
 function placesSheet(pick){
  const body=el('div',{class:'sheet card stack',role:'dialog','aria-label':'Places'},
-  el('div',{class:'row'},el('h2',{},'Go to\u2063ไปที่'),el('button',{class:'tx',type:'button','aria-label':'Close',onclick:()=>bg.remove()},'×')),
-  PLAYS().map(s=>el('button',{class:'tplace',type:'button',style:'--c:'+s.color,onclick:()=>{bg.remove();pick(s)}},el('b',{},s.name),el('span',{},s.th),el('span',{class:'tpn'},'★ '+doneCount(s.id)+' / '+nTotal(s)))));
+  el('div',{class:'row'},el('h2',{},'Go to'),el('button',{class:'tx',type:'button','aria-label':'Close',onclick:()=>bg.remove()},'×')),
+  PLAYS().map(s=>el('button',{class:'tplace',type:'button',style:'--c:'+s.color,onclick:()=>{bg.remove();pick(s)}},el('b',{},s.name),el('span',{class:'tpn'},'★ '+doneCount(s.id)+' / '+nTotal(s)))));
  const bg=el('div',{class:'sheetbg',onclick:e=>{if(e.target===bg)bg.remove()}},body);document.body.append(bg)}
 /* ---------- review phrases (uses only what is saved on this phone; nothing is sent) ---------- */
 function reviewRounds(){

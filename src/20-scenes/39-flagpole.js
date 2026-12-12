@@ -97,7 +97,7 @@ spawn:[1,4.6,Math.PI],bounds:[-12.4,12.4,-9,11.2],
    building 6 (3 floors, brown hip roof, corridors facing the dome) runs alongside it.
    Here the camera looks north: the flagpole is in front, the dome and the lines of students behind it.
    Walk out on the east path to go back to Gate 1. NPC names are made up. */
-SCENES.push({id:'flagpole',name:'Multipurpose Dome · Phibun School',th:'โดมอเนกประสงค์',color:'#B91C1C',orbit:true,spawn:[0,6.6,Math.PI],bounds:[-12.4,12.4,-12,9],
+SCENES.push({id:'flagpole',name:'Multipurpose Dome',th:'โดมอเนกประสงค์',color:'#B91C1C',orbit:true,spawn:[0,6.6,Math.PI],bounds:[-12.4,12.4,-12,9],
  exits:[{x0:-1.6,x1:1.6,z0:8.3,z1:9.2,to:'gate1',at:[-7,-7.4,0]},
   {x0:-12.4,x1:-11.6,z0:-.5,z1:1.3,to:'b3hall',at:[-11.4,0,Math.PI/2]},
   {x0:-2.7,x1:-.3,z0:-12,z1:-11.75,to:'canteen',at:[7.8,3.2,-Math.PI/2]},/* back of the dome (between two posts): to the canteen */

@@ -794,7 +794,7 @@ button.hubfree.on{border:2px solid #C2410C;background:#fff7ed;color:#9a3412;curs
 .th1{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}.th1 h1{font-size:1.9rem}
 .tplaces{position:absolute;right:10px;top:58px;background:#fff;color:#222;border:0;border-radius:8px;padding:6px 10px;min-height:40px;font-weight:700;font-size:.85rem;box-shadow:0 2px 6px #0004}.tplaces small{display:block;font-size:.7rem;font-weight:400}
 .town .thint{top:106px}
-.tplace{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:2px solid var(--c);border-radius:10px;padding:10px 12px;min-height:48px;color:var(--ink)}.tplace b{color:var(--c)}.tplace .tpn{margin-left:auto;font-weight:800;color:#8a5a00}
+.tplace{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:2px solid var(--c);border-radius:10px;padding:10px 12px;min-height:48px;color:var(--ink)}.tplace b{color:var(--c)}.tplace .tpn{margin-left:auto;font-weight:800;color:#8a5a00;white-space:nowrap;flex:none}
 .sheetbg{z-index:90}
 .tsub{margin:16px 2px 6px;font-size:1rem}.tsub small{display:block;font-size:.75rem;font-weight:400}.ttabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ttab{flex:1;min-width:0;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:6px 4px;font-weight:700;font-size:.8rem;line-height:1.2;min-height:48px}.ttab small{display:block;font-size:.7rem;font-weight:400}.ttab.on{border-color:var(--pen);background:var(--pen-bg);color:var(--pen)}
 .pn.sm{font-size:13px}
@@ -982,7 +982,7 @@ function vcKey(text,slow){const s=(slow?'s|':'n|')+String(text).replace(/\s+/g,'
   for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
   h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
   return(4294967296*(2097151&h2)+(h1>>>0)).toString(16)}
-const BUILD='20261212l';/* bump when voice files change: it forces browsers to fetch the new files together */
+const BUILD='20261212o';/* bump when voice files change: it forces browsers to fetch the new files together */
 try{fetch('voice/index.json?v='+BUILD).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.clips&&j.bundles)VC.idx=j}).catch(e=>{VC.err='index: '+e})}catch(e){}
 /* One shared <audio> element (works with the iPhone silent switch). It is "unlocked" by the first tap. */
 function vcEl(){try{if(!VC.el){VC.el=new Audio();VC.el.preload='auto';VC.el.setAttribute('playsinline','')}

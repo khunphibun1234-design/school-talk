@@ -2,7 +2,7 @@
    Spots from the spec: A receiving desk by the entrance (Ms. Busaba), B found-item hand-in counter (Khem),
    C found box beside the desk (Duen), D label and return shelf (Tula). Honest returns only: no money, phones or personal details.
    NPC names are made up. ===== */
-SCENES.push({id:'lostfound',name:'Lost and Found · Phibun School',th:'จุดรับแจ้งของหาย',color:'#14A86B',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'lostfound',name:'Lost and Found',th:'จุดรับแจ้งของหาย',color:'#14A86B',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[8.5,1.6,Math.PI]}],/* the door leads back to the Building 3 corridor (south side) */
  build(){const c=mk();
   const WALL=[.95,.95,.9],CAP=[.4,.55,.45],WOOD=[.7,.52,.34],WOOD2=[.58,.42,.27],LEG=[.4,.4,.42],SHELF=[.62,.66,.72];

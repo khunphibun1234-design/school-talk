@@ -1,7 +1,7 @@
 /* ===== Our school: English Language Lab (ST-CNT-008 V1.0, 3 Nov). Reached from the Building 3 corridor; no room number.
    Spots from the spec: A listening station at the front (Ms. Narin), B headphone shelf (Faii), C pair-speaking desk (Oat),
    D recording and playback station (Yuii). Recording is a made-up lesson context: the game does not record voice. NPC names are made up. ===== */
-SCENES.push({id:'englab',name:'English Language Lab · Phibun School',th:'ห้องปฏิบัติการภาษาอังกฤษ',color:'#D97706',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'englab',name:'English Language Lab',th:'ห้องปฏิบัติการภาษาอังกฤษ',color:'#D97706',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[-4,-1.6,0]}],/* the door leads back to the Building 3 corridor (north side) */
  build(){const c=mk();
   const WALL=[.95,.93,.86],CAP=[.62,.5,.36],DESK=[.9,.88,.82],BODY=[.7,.72,.75],SCR=[.12,.14,.18],GLOW=[.45,.7,.95],PART=[.98,.8,.35],CHAIR=[.2,.3,.45];

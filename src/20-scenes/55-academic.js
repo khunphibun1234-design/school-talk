@@ -1,7 +1,7 @@
 /* ===== Our school: Academic Affairs Room (ST-CNT-019 V1.0 + owner-approved corrections, 4 Nov). Reached from the flagpole yard (west side, owner decision D1);
    in-game time 12:45 (D2); no room number. Spots from the spec: A front service counter (Ms. Wilasinee), B timetable notice (Darin),
    C form table (Phakphum), D waiting area (Orasa). A made-up timetable and blank practice form only: no real exams, scores or records. NPC names are made up. ===== */
-SCENES.push({id:'academic',name:'Academic Affairs Room · Phibun School',th:'ห้องบริหารงานวิชาการ',color:'#F0365A',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'academic',name:'Academic Affairs Room',th:'ห้องบริหารงานวิชาการ',color:'#F0365A',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'flagpole',at:[-10.2,4,Math.PI/2]}],/* the door leads back to the flagpole yard (west side) */
  build(){const c=mk();
   const WALL=[.95,.94,.92],CAP=[.62,.18,.28],FL1=[.8,.82,.86],FL2=[.72,.74,.8],WOOD=[.7,.52,.34],WOOD2=[.58,.42,.27],GREY=[.62,.64,.68],DARK=[.15,.15,.18],PAPER=[.98,.98,.95];

@@ -37,7 +37,7 @@ function doorPlate(d,back){const soon=!d.to,z=d.side*3.05-d.side*.13+(back?d.sid
   let f=soon?34:40;g.font="700 "+f+"px Anuphan, sans-serif";while(g.measureText(d.en).width>W*.88&&f>20){f-=2;g.font="700 "+f+"px Anuphan, sans-serif"}g.fillText(d.en,W/2,H*(soon?.27:.34));
   f=soon?26:30;g.font="600 "+f+"px Anuphan, 'Noto Sans Thai', sans-serif";while(g.measureText(d.th).width>W*.88&&f>16){f-=2;g.font="600 "+f+"px Anuphan, 'Noto Sans Thai', sans-serif"}g.fillStyle='#e9f5ec';g.fillText(d.th,W/2,H*(soon?.56:.7));
   if(soon){g.fillStyle='#FFD23F';g.font="700 20px Anuphan, 'Noto Sans Thai', sans-serif";g.fillText('Coming soon · เร็ว ๆ นี้',W/2,H*.84)}}}}
-SCENES.push({id:'b3hall',hub:true,name:'Building 3 Corridor · Phibun School',th:'ทางเดินอาคาร 3',color:'#475569',orbit:true,spawn:[-11.4,0,Math.PI/2],bounds:[-12.6,12.6,-2.5,2.5],
+SCENES.push({id:'b3hall',hub:true,name:'Building 3 Corridor',th:'ทางเดินอาคาร 3',color:'#475569',orbit:true,spawn:[-11.4,0,Math.PI/2],bounds:[-12.6,12.6,-2.5,2.5],
  exits:[{x0:-12.6,x1:-12.2,z0:-1.6,z1:1.6,to:'flagpole',at:[-10.8,.4,Math.PI/2]},
   ...B3DOORS.filter(d=>d.to).map(d=>({x0:d.x-.7,x1:d.x+.7,z0:d.side<0?-2.5:2.2,z1:d.side<0?-2.2:2.5,to:d.to,at:[4.5,3.4,Math.PI]}))],
  build(){const c=mk();

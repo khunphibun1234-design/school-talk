@@ -2,7 +2,7 @@
    "ศาลาสนามฟุตบอล" = long shelter with a green roof on the west side of the field) =====
    Shortened to fit a phone: pitch with goals and lines, a red track around it, the green-roof shelter with steps.
    Enter from the flagpole yard at the south-west corner. NPC names are made up. */
-SCENES.push({id:'football',name:'Football Field · Phibun School',th:'สนามฟุตบอล',color:'#15803D',orbit:true,spawn:[-15.4,7.5,Math.PI/2],bounds:[-17,13.4,-9.4,9.4],
+SCENES.push({id:'football',name:'Football Field',th:'สนามฟุตบอล',color:'#15803D',orbit:true,spawn:[-15.4,7.5,Math.PI/2],bounds:[-17,13.4,-9.4,9.4],
  exits:[{x0:-17,x1:-16.4,z0:6.5,z1:8.5,to:'flagpole',at:[9.4,3.3,-Math.PI/2]},
   {x0:12.8,x1:13.4,z0:6.6,z1:8.4,to:'nurse',at:[0,3.6,Math.PI]},/* south-east path: to the nurse's room */
   {x0:12.8,x1:13.4,z0:-8.4,z1:-6.6,to:'gym',at:[7.6,3.2,-Math.PI/2]},/* north-east path: to the school gym (4 Nov) */

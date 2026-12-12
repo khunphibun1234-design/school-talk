@@ -3,7 +3,7 @@
    player stays on the pool deck and nobody is in the water (D4 of 4 Nov). Spots from the spec: A pool safety sign (Ms. Benjamas),
    B changing-area entrance (Prawin), C bench with equipment (Arisa), D pool deck beside the adult station (Natdanai).
    No drowning, rescue or medical content. NPC names are made up. ===== */
-SCENES.push({id:'pool',name:'School Swimming Pool · Phibun School',th:'สระว่ายน้ำโรงเรียน',color:'#0E9FB3',orbit:true,spawn:[0,5.3,Math.PI],bounds:[-8.8,8.8,-6.2,6.2],
+SCENES.push({id:'pool',name:'School Swimming Pool',th:'สระว่ายน้ำโรงเรียน',color:'#0E9FB3',orbit:true,spawn:[0,5.3,Math.PI],bounds:[-8.8,8.8,-6.2,6.2],
  exits:[{x0:-1,x1:1,z0:5.9,z1:6.4,to:'football',at:[3.5,-7.4,0]}],/* the south gate leads back to the football field */
  build(){const c=mk();
   const DECK=[.86,.84,.8],DECK2=[.82,.8,.76],TILE=[.95,.96,.97],WATER=[.35,.72,.9],WATER2=[.25,.62,.85],WALL=[.94,.95,.96],POST=[.5,.52,.56],WOOD=[.62,.45,.3];

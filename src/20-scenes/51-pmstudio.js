@@ -2,7 +2,7 @@
    "PM" is kept as a name only. Spots from the spec: A teacher review desk by the door (Ms. Varee), B camera and tripod in the photo studio (Bam),
    C meeting/script table (Tida), D recording booth with the microphone (Hansa). Look redesigned 5 Nov from the teacher's pictures. A made-up practice news clip about recycling:
    no real camera or recording feature, no real people, apps or brands. NPC names are made up. ===== */
-SCENES.push({id:'pmstudio',name:'PM Studio · Phibun School',th:'ห้องสตูดิโอสื่อสร้างสรรค์',color:'#1E7BFF',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'pmstudio',name:'PM Studio',th:'ห้องสตูดิโอสื่อสร้างสรรค์',color:'#1E7BFF',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[3.5,1.6,Math.PI]}],/* the door leads back to the Building 3 corridor (south side) */
  build(){const c=mk();
   /* 5 Nov redesign from the teacher's six pictures: red, charcoal and grey felt panels, light oak desks, grey terrazzo floor.

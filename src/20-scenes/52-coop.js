@@ -3,7 +3,7 @@
    Pay at ONE counter: cash (Ms. Sasithorn, fifty-baht note, change 20) OR simulated QR (Ms. Phimlada, check shop name and amount).
    Both sellers are shop operators (not teachers); Chayut and Teeraphat are student customers. No real payment, camera, bank,
    app or brand; no school seal. Reached from the flagpole yard near the School Bank (owner decision A). NPC names are made up. ===== */
-SCENES.push({id:'coop',name:'P.M. School Welfare Shop · Phibun School',th:'ร้านค้าสวัสดิการโรงเรียน',color:'#C81E1E',orbit:true,
+SCENES.push({id:'coop',name:'P.M. School Welfare Shop',th:'ร้านค้าสวัสดิการโรงเรียน',color:'#C81E1E',orbit:true,
  choice:{group:['sasithorncp','phimladacp'],budget:50,price:{sasithorncp:30,phimladacp:30},need:{sasithorncp:['chayutcp'],phimladacp:['chayutcp'],teeraphatcp:['meal']},
   msg:{start:["Choose one notebook and one pen before paying.", "เลือกสมุด 1 เล่มและปากกา 1 ด้ามก่อนชำระเงิน"],other:["You have already paid at the other counter.", "เธอชำระเงินที่เคาน์เตอร์อีกฝั่งแล้ว"],sasithorncp:["Please choose your supplies first.", "กรุณาเลือกเครื่องเขียนก่อน"],phimladacp:["Please choose your supplies first.", "กรุณาเลือกเครื่องเขียนก่อน"],teeraphatcp:["Please pay before talking to your friend.", "กรุณาชำระเงินก่อนคุยกับเพื่อน"],
    done:["Purchase complete! You have twenty baht left.", "ซื้อสำเร็จ เหลือเงิน 20 บาท"],again:["Play again with the other payment method?", "เล่นอีกครั้งโดยเลือกวิธีชำระเงินอีกแบบไหม"]}},spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],

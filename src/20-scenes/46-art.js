@@ -1,7 +1,7 @@
 /* ===== Our school: Art Room (ST-CNT-010 V1.0, 3 Nov). Reached from the Building 3 corridor; no room number.
    Spots from the spec: A teacher demonstration table (Ms. Pailin), B supplies shelf and materials table (Khaohom),
    C group poster workspace (Punpun), D wash-up sink and finished-work area (Praewa). The school-garden poster is made up. NPC names are made up. ===== */
-SCENES.push({id:'art',name:'Art Room · Phibun School',th:'ห้องศิลปะ',color:'#15803D',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'art',name:'Art Room',th:'ห้องศิลปะ',color:'#15803D',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[11,-1.6,0]}],/* the door leads back to the Building 3 corridor (north side, east end) */
  build(){const c=mk();
   const WALL=[.96,.94,.9],CAP=[.62,.5,.36],WOOD=[.66,.48,.3],WOOD2=[.54,.38,.24],STOOL=[.95,.55,.2],LEG=[.35,.35,.37];

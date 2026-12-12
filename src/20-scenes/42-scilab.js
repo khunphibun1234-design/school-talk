@@ -2,7 +2,7 @@
    Spots from the spec: A demonstration table (Ms. Dara), B equipment cabinet on the left wall (Mr. Kiet),
    C experiment table row 1 (Nicha), D experiment table row 3 (Tonkla). Only water, a leaf and simple equipment.
    Low side and back walls (cut away) so the 360-degree camera can see inside. NPC names are made up. ===== */
-SCENES.push({id:'scilab',name:'Science Lab · Phibun School',th:'ห้องปฏิบัติการวิทยาศาสตร์',color:'#EA580C',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
+SCENES.push({id:'scilab',name:'Science Lab',th:'ห้องปฏิบัติการวิทยาศาสตร์',color:'#EA580C',orbit:true,spawn:[4.5,3.4,Math.PI],bounds:[-5.8,5.8,-4.5,5.2],
  exits:[{x0:3.7,x1:5.3,z0:4.4,z1:5.2,to:'b3hall',at:[1,-1.6,0]}],/* the door leads back to the Building 3 corridor */
  build(){const c=mk();
   const WALL=[.93,.92,.88],CAP=[.62,.5,.36],TOP=[.2,.22,.25],BODY=[.86,.86,.82],STOOL=[.3,.5,.72],GLASS=[.72,.88,.95];
