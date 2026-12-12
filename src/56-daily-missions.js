@@ -22,18 +22,24 @@ const dmDay=(t)=>new Date((t===undefined?Date.now():t)+7*3600e3).toISOString().s
 /* small seeded shuffle so that every phone gets the same items on the same day */
 function dmSeed(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return ()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%1e6)/1e6}}
 function dmPick(pool,n,key){const r=dmSeed(key),a=pool.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
-/* new UI copy that has no approved text yet (shown only in the local preview; listed in the report for CHAT 03) */
+/* screen text. sub, doneToday, newDay, days: exact AFTER text from CHAT 03 Daily Greeting Content & Language Decision Matrix V1.0
+   (ST-MEX-001 V1.4, recovered under the V1.4 Recovery Order, 12 Dec 2026). today, flag, cardOpen: still the old local-preview
+   text, waiting for CHAT 03's confirmed exact text (rules: today uses the real count, cardOpen keeps ▶, the preview warning stays). */
 const DM_PLACEHOLDER={
- sub:['Daily mission · local preview','ภารกิจประจำวัน · ตัวอย่างในเครื่อง'],
+ sub:['Daily practice: greetings, goodbyes and good wishes.','ฝึกประจำวัน: คำทักทาย คำลา และคำอวยพร'],
  today:['Today’s greetings','คำทักทายของวันนี้'],
  flag:['Local preview: this mission and its new screen text are not approved yet.','ตัวอย่างในเครื่อง: ภารกิจนี้และข้อความหน้าจอใหม่ยังไม่ผ่านการอนุมัติ'],
- doneToday:['Today’s daily mission completed','ทำภารกิจประจำวันของวันนี้ครบแล้ว'],
- newDay:['A new day: new greetings are ready.','วันใหม่: มีคำทักทายชุดใหม่แล้ว'],
+ doneToday:['You have completed today’s practice.','นักเรียนทำแบบฝึกประจำวันนี้ครบแล้ว'],
+ newDay:['A new set of practice questions is available today.','วันนี้มีชุดข้อฝึกใหม่แล้ว'],
  cardOpen:['Open preview ▶','เปิดตัวอย่าง'],
- days:['Days completed','จำนวนวันที่ทำครบ']};
+ days:['Days completed: {n}','จำนวนวันที่ทำแบบฝึกครบ: {n} วัน']};
+/* {n} in a UI line = a number filled in on screen */
+const dmN=(t,n)=>t.split('{n}').join(String(n));
+/* why a wrong answer is wrong, keyed by stable option id (never by screen position A/B/C): exact text from CHAT 03 Matrix V1.0 */
+const DM_WHY={"G01-D1":["“Good night” is normally used when saying goodbye at bedtime, not when greeting someone in the morning.","“Good night” ใช้กล่าวลาในเวลาก่อนนอน ไม่ใช่ใช้ทักทายตอนเช้า"],"G01-D2":["The teacher says you are early, but this answer says you are late.","ครูบอกว่านักเรียนมาเช้า แต่คำตอบนี้กลับบอกว่ามาสาย"],"G02-D1":["“Good night” is not the appropriate greeting for a morning assembly.","“Good night” ไม่ใช่คำทักทายที่เหมาะกับการเข้าแถวตอนเช้า"],"G02-D2":["Going home does not follow the teacher’s instruction to stand in line.","การบอกว่าจะกลับบ้านไม่ตรงกับคำสั่งให้เข้าแถวของครู"],"G03-D1":["This answers whether you are ready for class, not how you are feeling.","ประโยคนี้บอกว่าพร้อมเข้าเรียน แต่ไม่ได้ตอบคำถามว่าสบายดีไหม"],"G03-D2":["“Nice to meet you” is used when meeting someone, not as a direct answer to “How are you?”","“Nice to meet you” ใช้เมื่อพบกัน ไม่ใช่คำตอบตรง ๆ ของ “How are you?”"],"G04-D1":["This responds to “How are you?”, but the speaker asks if you are new here.","ประโยคนี้ตอบเรื่องสบายดี แต่เพื่อนถามว่าเป็นนักเรียนใหม่หรือไม่"],"G04-D2":["“Are you …?” needs a form of “be” in the reply, such as “No, I’m not,” not “Yes, I do.”","คำถาม “Are you …?” ต้องตอบด้วยกริยา be เช่น “No, I’m not” ไม่ใช่ “Yes, I do”"],"G05-D1":["The reply says you are fine, but it does not answer whether you ate lunch.","ประโยคนี้บอกว่าสบายดี แต่ยังไม่ตอบว่ากินอาหารกลางวันแล้วหรือยัง"],"G05-D2":["The question uses past-tense “Did”; “Yes, I will” refers to the future and does not match.","คำถามใช้ “Did” เพื่อถามเหตุการณ์ที่ผ่านมา แต่ “Yes, I will” กล่าวถึงอนาคตจึงไม่ตรงกัน"],"G06-D1":["This starts a new question rather than responding to the good wish.","ประโยคนี้เริ่มถามคำถามใหม่ แทนที่จะขอบคุณและอวยพรกลับ"],"G06-D2":["This tells your grade level, but it does not respond to the good wish.","ประโยคนี้บอกระดับชั้น แต่ไม่ได้ตอบรับคำอวยพร"],"G07-D1":["This asks a new question about directions instead of saying goodbye.","ประโยคนี้ถามทางไปห้องสมุดแทนการกล่าวลา"],"G07-D2":["“Good morning” is a greeting, but the friend is saying goodbye.","“Good morning” เป็นคำทักทาย แต่เพื่อนกำลังกล่าวลา"],"G08-D1":["This answers a question about someone’s location, not an evening wish.","ประโยคนี้ตอบเรื่องคนอยู่ในห้องครัว ไม่ใช่ตอบคำอวยพรตอนเย็น"],"G08-D2":["This asks someone to pass on mangoes instead of returning the good wish.","ประโยคนี้ขอให้ฝากมะม่วง ไม่ใช่กล่าวอวยพรกลับ"],"G09-D1":["This says you do not know someone; it does not respond to the good wish.","ประโยคนี้บอกว่าไม่รู้จักบุคคลหนึ่ง ไม่ใช่ตอบคำอวยพร"],"G09-D2":["This answers a question about whose house it is, not a wish for a nice day.","ประโยคนี้ตอบเรื่องเจ้าของบ้าน ไม่ใช่ตอบคำอวยพรให้มีวันที่ดี"],"G10-D1":["This answers how far away a place is; it does not respond to the good wish.","ประโยคนี้ตอบว่าใช้เวลาประมาณสองนาที ไม่ใช่ตอบคำอวยพร"],"G10-D2":["This gives directions rather than responding to “Have a nice day.”","ประโยคนี้บอกเส้นทาง แทนที่จะตอบคำอวยพร “Have a nice day.”"]};
 /* ---- registry: one entry per daily mission ---- */
 const DAILY_MISSIONS=[
- {id:'DM-GREET-01',name:'Daily Greeting Challenge',contentVersion:'DM-GREET-LOCAL-V0.1',perDay:5,
+ {id:'DM-GREET-01',name:'Daily Greetings & Goodbyes',nameTh:'ฝึกทักทายและกล่าวลาในชีวิตประจำวัน',contentVersion:'DM-GREET-LOCAL-V0.2',perDay:5,
   /* pool: existing approved turns (scene, NPC, turn) + the NPC line as it was checked on 12 Nov 2026 */
   pool:[
    ['G01','gate1','teacher',0,'Good morning! You are early today.'],
@@ -85,7 +91,7 @@ function dmOpen(M,onExit){M=M||DAILY_MISSIONS[0];const day=dmDay(),opener=docume
  const bg=el('div',{class:'sheetbg'},box);document.body.append(bg);document.addEventListener('keydown',onk);
  const put=()=>dmPut(Dd,R,M);
  const flag=el('p',{class:'dmflag','data-placeholder':'flag'},bi(DM_PLACEHOLDER.flag[0],DM_PLACEHOLDER.flag[1]));
- const head=(sub)=>el('div',{class:'row cmhead'},el('div',{},el('small',{class:'cmtag'},M.id+' · '+day),el('h2',{},M.name),sub?el('small',{class:'cmsub'},sub):null),x);
+ const head=(sub)=>el('div',{class:'row cmhead'},el('div',{},el('small',{class:'cmtag'},M.id+' · '+day),el('h2',{},M.name),el('small',{class:'dmnameth'},M.nameTh),sub?el('small',{class:'cmsub'},sub):null),x);
  const prog=(cur)=>{const run=D.run,n=items().length;return el('ol',{class:'cmprog dmprog','aria-label':'Mission steps'},items().map((it,i)=>{const done=run&&(run.state==='DONE'||(typeof run.state==='number'&&i<run.state));
   return el('li',{class:(done?'on ':'')+(i===cur?'cur':''),'data-step':it.id,'aria-current':i===cur?'step':false},el('span',{class:'cmdot','aria-hidden':'true'},done?'✓':String(i+1)),el('span',{class:'vh'},' item '+(i+1)+' of '+n+(done?', done':i===cur?', current':'')))}))};
  const sayBtn=(t)=>el('button',{class:'tsay',type:'button','aria-label':'Listen: '+t,onclick:()=>say(t,.9)},'Listen⁣ฟัง');
@@ -102,7 +108,7 @@ function dmOpen(M,onExit){M=M||DAILY_MISSIONS[0];const day=dmDay(),opener=docume
    el('button',{class:resume?'btn ghost':'btn cta cmgo','data-act':'start','data-focus':resume?false:'',type:'button',onclick:()=>{if(hold())return;busy=true;D.run=newRun();D.run.state='PREP';put();prep()}},
     done?'Play again ▶⁣เล่นอีกครั้ง':resume?'Start over⁣เริ่มใหม่':'Start ▶⁣เริ่มภารกิจ'))}
  /* PREP: the answers of today's items, to listen to and say aloud first */
- function prep(){show(head('PREP · ฝึกประโยคก่อนคุย'),el('p',{class:'mrlead'},'Listen and say each sentence aloud. Then start talking.⁣ฟังแล้วพูดตามทีละประโยค จากนั้นเริ่มคุย'),
+ function prep(){show(head('PREP · ฝึกประโยคก่อนคุย'),flag,el('p',{class:'mrlead'},'Listen and say each sentence aloud. Then start talking.⁣ฟังแล้วพูดตามทีละประโยค จากนั้นเริ่มคุย'),
    el('ul',{class:'cmpreps'},items().map(it=>el('li',{class:'cmprep','data-prep':it.id},el('div',{},bi(it.o[0],'')),sayBtn(it.o[0])))),
    el('p',{class:'cmaud'},'Sound: your phone’s computer voice (English only). No sound? Read the sentence aloud.⁣เสียง: เสียงสังเคราะห์ของเครื่อง (ภาษาอังกฤษเท่านั้น) ถ้าไม่มีเสียง ให้อ่านออกเสียงเอง'),
    el('div',{class:'row cmnav'},el('button',{class:'btn ghost','data-act':'prep-back',type:'button',onclick:()=>{D.run.state='INTRO';put();intro()}},'← Back⁣ย้อนกลับ'),
@@ -120,8 +126,8 @@ function dmOpen(M,onExit){M=M||DAILY_MISSIONS[0];const day=dmDay(),opener=docume
      fb.className='tfb good';fb.replaceChildren(...[el('span',{class:'twhy'},'✓ '+it.why[0]),it.why[1]?el('span',{class:'thintl'},it.why[1]):null].filter(Boolean));/* replaceChildren would print a null child as text */
      act.replaceChildren(el('button',{class:'btn cta cmgo','data-act':'next','data-focus':'',type:'button',onclick:()=>{if(hold())return;busy=true;next(i)}},'Next ▶⁣ต่อไป'));act.lastChild.focus({preventScroll:true})}
     else{run.wrong++;bt.disabled=true;bt.classList.add('no');put();fb.className='tfb';
-     fb.replaceChildren(el('span',{class:'twhy'},'Not quite. ✗'),el('span',{class:'thintl cmhint','data-hint':it.id},'\u{1F4A1} '+it.hint))}}},o.t);return bt});
-  show(head('Practice · '+(i+1)+' / '+items().length),prog(i),log,el('p',{class:'hint'},'Your turn. What do you say?',el('small',{class:'cmth'},'ตาของนักเรียน ควรพูดว่าอะไร')),el('div',{class:'topts'},btns),fb,act)}
+     const w=DM_WHY[o.id];fb.replaceChildren(...[el('span',{class:'twhy','data-why':o.id},'Not quite. ✗'+(w?' '+w[0]:'')),w?el('span',{class:'thintl','data-why-th':o.id},w[1]):null,el('span',{class:'thintl cmhint','data-hint':it.id},'\u{1F4A1} '+it.hint)].filter(Boolean))}}},o.t);return bt});
+  show(head('Practice · '+(i+1)+' / '+items().length),prog(i),flag,log,el('p',{class:'hint'},'Your turn. What do you say?',el('small',{class:'cmth'},'ตาของนักเรียน ควรพูดว่าอะไร')),el('div',{class:'topts'},btns),fb,act)}
  function next(i){const run=D.run;run.state=i+1;
   if(run.state>=items().length){run.state='DONE';const n=items().length,ft=items().reduce((a,it)=>a+(run.first[it.id]===1?1:0),0);D.runs=(D.runs||0)+1;
    D.last={firstTry:ft,items:n,wrong:run.wrong,attempts:run.attempts,at:new Date().toISOString(),contentVersion:M.contentVersion};
@@ -134,7 +140,7 @@ function dmOpen(M,onExit){M=M||DAILY_MISSIONS[0];const day=dmDay(),opener=docume
    el('div',{class:'cmcard cmsum','data-sum':'practice'},el('b',{class:'cmk'},'A · Practice score⁣คะแนนฝึก'),el('p',{class:'cmbig'},'First try right: '+L.firstTry+' / '+L.items),
     el('small',{class:'cmth'},'ตอบถูกตั้งแต่ครั้งแรก '+L.firstTry+' จาก '+L.items+' ข้อ')),
    el('div',{class:'cmcard cmsum','data-sum':'mission'},el('b',{class:'cmk'},'B · Mission⁣ภารกิจ'),el('p',{class:'cmbig','data-placeholder':'doneToday'},'✓ '+DM_PLACEHOLDER.doneToday[0]),
-    el('small',{class:'cmth'},'✓ '+DM_PLACEHOLDER.doneToday[1]+' · Runs · จำนวนรอบที่เล่น: '+st.runs+' · '+DM_PLACEHOLDER.days[0]+' · '+DM_PLACEHOLDER.days[1]+': '+st.daysCompleted+' · No XP or badge · ไม่มี XP หรือป้ายรางวัล')),
+    el('small',{class:'cmth'},'✓ '+DM_PLACEHOLDER.doneToday[1]+' · Runs · จำนวนรอบที่เล่น: '+st.runs+' · '+dmN(DM_PLACEHOLDER.days[0],st.daysCompleted)+' · '+dmN(DM_PLACEHOLDER.days[1],st.daysCompleted)+' · No XP or badge · ไม่มี XP หรือป้ายรางวัล')),
    el('div',{class:'cmcard cmsum','data-sum':'speaking'},el('b',{class:'cmk'},'C · Speaking⁣การพูด'),el('p',{class:'cmbig'},'Not assessed in the game'),
     el('small',{class:'cmth'},'เกมไม่ได้ประเมินการพูด ครูเป็นผู้ประเมินการพูดจริงแยกต่างหาก')),
    flag,note,
@@ -144,6 +150,6 @@ function dmOpen(M,onExit){M=M||DAILY_MISSIONS[0];const day=dmDay(),opener=docume
  return close}
 /* Missions screen: the "Daily missions" row gets an open button in the local preview only */
 function dmFutureRow(e,t,reopen){const M=DAILY_MISSIONS[0],st=dmStatus(M),tag=st.status==='completed'?['Completed today','วันนี้ทำครบแล้ว','ok']:st.inRun?['In progress','กำลังทำ','']:['Local preview','ตัวอย่างในเครื่อง',''];
- return el('li',{class:'dmrow','data-dm-card':M.id},el('span',{},el('b',{},e),el('small',{},t),el('small',{class:'dmname'},M.name+' · '+st.done+' / '+st.total)),
+ return el('li',{class:'dmrow','data-dm-card':M.id},el('span',{},el('b',{},e),el('small',{},t),el('small',{class:'dmname'},M.name+' · '+M.nameTh+' · '+st.done+' / '+st.total)),
   el('span',{class:'mrtag '+tag[2]},tag[0]+' · '+tag[1]),
   el('button',{class:'btn cta dmgo','data-act':'dm-open',type:'button',onclick:reopen},DM_PLACEHOLDER.cardOpen[0]+'⁣'+DM_PLACEHOLDER.cardOpen[1]))}

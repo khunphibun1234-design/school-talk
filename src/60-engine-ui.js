@@ -336,7 +336,7 @@ function playPlace(sc,onExit,bl){
  cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const pv=pts.get(e.pointerId);if(ORB&&pts.size===1){const a=-(e.clientX-pv.x)*.009;YAWT+=a;YAW+=a}pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2&&pinch0>10)setZ(zoom0*pinch0/Math.max(10,pd()))});
  ['pointerup','pointercancel','pointerleave'].forEach(n=>cv.addEventListener(n,e=>{pts.delete(e.pointerId);if(pts.size<2)pinch0=0}));
  cv.addEventListener('wheel',e=>{e.preventDefault();setZ(ZOOM*(e.deltaY>0?1.08:1/1.08))},{passive:false});
- root.append(cv,warp,el('div',{class:'ttop'},back,el('div',{class:'ttitle'},el('b',{},'Sanor Town · '+sc.name),el('span',{class:'tbadge'},FREE?'Free Shopping':'Prototype')),misB,stars,wal),hint,joy,zoomBox,talk,panel,win);
+ root.append(cv,warp,el('div',{class:'ttop'},back,el('div',{class:'ttitle'},el('b',{},'School Talk · '+sc.name),el('span',{class:'tbadge'},FREE?'Free Shopping':'Prototype')),misB,stars,wal),hint,joy,zoomBox,talk,panel,win);
  document.body.append(root);document.body.classList.add('tlock');
  const upStars=()=>{stars.textContent='★ '+runDone()+' / '+reqN;paintWal()};upStars();
  /* mission card (scene.mission): the situation and the mission, shown when the place opens; each task ticks when that person is done */
@@ -762,7 +762,9 @@ function reviewSheet(){
    :[el('p',{class:'hint'},'Choose the best reply.⁣เลือกคำตอบที่เหมาะสม'),el('div',{class:'tline'},el('p',{class:'ten'},r.t.npc),el('p',{class:'tth'},r.t.th),el('button',{class:'tsay',type:'button',onclick:()=>say(r.t.npc,.9)},'Listen⁣ฟัง'))];
   body.replaceChildren(head(),el('p',{class:'hint'},'Question '+(i+1)+' of '+rounds.length+'⁣ข้อที่ '+(i+1)+' จาก '+rounds.length),...prompt,el('div',{class:'topts'},btns),fb,next)}
  show();document.body.append(bg)}
-const PLAYS=()=>SCENES.filter(s=>!s.hub);/* hub scenes (corridors) are not stations */
+/* School Talk (12 Dec 2026, owner choice A): only the Our school line counts and is listed (Passport, People you talked to, Map).
+   The town lines stay in the app data (Daily missions use some of their talk turns by reference) but are hidden. */
+const PLAYS=()=>SCENES.filter(s=>!s.hub&&s.group==='phibun');/* hub scenes (corridors) are not stations */
 function passportSheet(){
  const total=PLAYS().reduce((x,s)=>x+nTotal(s),0),done=PLAYS().reduce((a,s)=>a+doneCount(s.id),0);
  const body=el('div',{class:'sheet card stack',role:'dialog','aria-label':'Passport'},
@@ -780,21 +782,22 @@ function passportSheet(){
   SAVE.phrases.length<3?el('p',{class:'hint'},'Collect 3 phrases to start.\u2063เก็บให้ครบ 3 วลีก่อนจึงจะทบทวนได้'):null,
   el('p',{class:'hint'},'Saved only on this phone. Nothing is sent to anyone.⁣บันทึกไว้ในโทรศัพท์เครื่องนี้เท่านั้น ไม่ส่งให้ใคร'));
  const sheet=el('div',{class:'sheetbg',onclick:e=>{if(e.target===sheet)sheet.remove()}},body);document.body.append(sheet)}
-function render(){
+function render(){TAB='phibun';/* line tabs are hidden: Home always shows the Our school line */
  const app=HOST,total=PLAYS().reduce((x,s)=>x+nTotal(s),0),done=PLAYS().reduce((a,s)=>a+doneCount(s.id),0),pd=PLAYS().filter(s=>doneCount(s.id)>=nTotal(s)).length;
  const [en,th]=TAB_EN();const lc=LINEC[TAB]||'#2F5BFF',ld=LINED[TAB]||['',''];
  app.replaceChildren(
   el('header',{class:'sxhero'},
    el('div',{class:'sxban'},
-    el('img',{class:'sxbimg',src:'img/banner3-1600.jpg',srcset:'img/banner3-900.jpg 900w, img/banner3-1600.jpg 1600w',sizes:'(min-width:1080px) 1040px, 100vw',width:'1600',height:'583',alt:'Sanor Town: Explore the town and talk in English. เมืองจำลองฝึกพูดภาษาอังกฤษ',fetchpriority:'high'}),
-    el('h1',{class:'vh'},'Sanor Town'),
+    el('img',{class:'sxbimg',src:'img/banner3-1600.jpg',srcset:'img/banner3-900.jpg 900w, img/banner3-1600.jpg 1600w',sizes:'(min-width:1080px) 1040px, 100vw',width:'1600',height:'633',alt:'School Talk : Phibunmangsahan School. Two students say Hi and Hello in front of the school.',fetchpriority:'high'}),
+    el('h1',{class:'vh'},'School Talk : Phibunmangsahan School'),
     el('span',{class:'tbadge sxproto'},'Prototype'),
-    (()=>{const av=avGet();const ic=el('span',{class:'sxmei','aria-hidden':'true'});ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#2F5BFF" stroke-width="2" stroke-linecap="round">'+NAVI.profile+'</svg>';
-     return el('button',{class:'sxme'+(av?' fig':''),type:'button',onclick:profileSheet,'aria-label':av?'My character: '+AVS[av][0]+'. Change in Profile':'Choose your character in Profile'},
-      av?el('img',{src:avPic(av,'wave'),alt:'',width:'48',height:'112',decoding:'async'}):ic,
-      el('span',{},av?'Me':'Choose me',el('small',{},av?'ฉัน':'เลือกตัวละคร')))})(),
     HOST&&HOST.inline?null:el('button',{class:'sxback',type:'button',onclick:closeTown},'Home⁣กลับ'),
     /* the teacher's new banner (31 Oct) has no Passport button: Passport opens from the People bar and the bottom menu */),
+   /* School Talk (12 Dec 2026, owner request): "Choose me" moved out of the banner to its own row under it */
+   (()=>{const av=avGet();const ic=el('span',{class:'sxmei','aria-hidden':'true'});ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#2F5BFF" stroke-width="2" stroke-linecap="round">'+NAVI.profile+'</svg>';
+    return el('button',{class:'sxme sxmerow'+(av?' fig':''),type:'button',onclick:profileSheet,'aria-label':av?'My character: '+AVS[av][0]+'. Change in Profile':'Choose your character in Profile'},
+     av?el('img',{src:'img/avatar/'+av+'-head.png',alt:'',width:'44',height:'44',decoding:'async'}):ic,
+     el('span',{class:'sxmet'},av?'Me':'Choose me',el('small',{},av?'ฉัน':'เลือกตัวละคร')),sxIcon('chev','sxmego'))})(),
    el('button',{class:'sxstats',type:'button',onclick:passportSheet,'aria-label':'People you talked to: '+done+' of '+total+'. Open passport'},
     el('span',{class:'sxring',style:'--p:'+(total?Math.round(done/total*100):0)},el('b',{},done),el('small',{},'/ '+total)),
     el('span',{class:'sxst'},el('span',{class:'sxsth'},'People you talked to'),el('span',{class:'sxstl'},sxFaces(),el('small',{class:'th'},'คนที่คุยแล้ว · '+pd+' จาก '+PLAYS().length+' ที่ครบแล้ว'))),
@@ -803,26 +806,10 @@ function render(){
   el('section',{class:'sxpanel',style:'--l:'+lc,'aria-label':en},
    TAB==='phibun'?lineHead(en,th,ld):el('div',{class:'sxph'},sxIcon(TAB,'sxhi'),el('div',{},el('h2',{},en+' line',el('small',{class:'th'},'สาย'+th)),el('p',{},ld[0],el('small',{class:'th'},ld[1])))),
    mapView()),
-  placesGrid(),/* the teacher put Our school first (research); other places in town go to the bottom, above the footer */
-  tabBar(),/* the teacher moved the line tabs to the bottom too, above the footer; a tap scrolls up to the line it opens */
+  /* School Talk (12 Dec 2026, owner choice A): "Places in town" and the line tabs are hidden; Home shows the Our school line only */
   navBar());
  DREW=true}
-/* the teacher's place cards (pictures in img/places). A card opens its scene, or a whole line (tab);
-   cards with no scene yet say "coming soon". */
-const PLACES=[['ourschool','Our School','โรงเรียนของเรา',{tab:'phibun'}],['hospital','Hospital','โรงพยาบาล',{scene:'clinic'}],['district','District Office','ที่ว่าการอำเภอ',{scene:'district'}],
- ['police','Police Station','สถานีตำรวจ',{scene:'police'}],['post','Post Office','ที่ทำการไปรษณีย์',{scene:'post'}],['hotel','Hotel','โรงแรม',{scene:'hotel'}],
- ['market','Market','ตลาด',{scene:'market'}],['seven','7-11','เซเว่น อีเลฟเว่น',{scene:'seven'}],['amazon','Amazon','คาเฟ่ อเมซอน',{scene:'amazon'}],
- ['bigc','BigC','บิ๊กซี',{scene:'bigc'}],['lotus','Lotus','โลตัส',{scene:'lotus'}],['hometown','Our Hometown','บ้านเกิดของเรา',{tab:'ubon'}]];
-function placesGrid(){
- const box=el('div',{class:'sxplaces',role:'list'});
- PLACES.forEach(([img,en,th,go])=>{
-  let badge='Soon',label=en+', '+th,act=()=>toast(en+' is coming soon. · เร็ว ๆ นี้');
-  if(go.scene){const sc=SCENES.find(x=>x.id===go.scene);if(sc){const d=doneCount(sc.id),n=nTotal(sc);badge='★ '+d+'/'+n;label+=', '+d+' of '+n+' done';act=()=>playPlace(sc,render)}}
-  else if(go.tab){const l=SCENES.filter(x=>x.group===go.tab),dn=l.filter(x=>doneCount(x.id)>=nTotal(x)).length;badge=dn+'/'+l.length;label+=', '+dn+' of '+l.length+' places done';
-   act=()=>{TAB=go.tab;render();const pn=HOST&&HOST.querySelector('.sxpanel');if(pn)pn.scrollIntoView({behavior:'smooth',block:'start'})}}
-  box.append(el('div',{role:'listitem'},el('button',{type:'button',class:'sxpc2'+(badge==='Soon'?' soon':''),'aria-label':label,onclick:act},
-   el('img',{src:'img/places/'+img+'.jpg',alt:'',width:'288',height:'316',loading:'lazy',decoding:'async'}),el('span',{class:'sxpb'},badge))))});
- return el('section',{class:'sxplwrap','aria-label':'Places in town'},el('h2',{class:'sxplh'},'Places in town',el('small',{class:'th'},'สถานที่ในเมือง')),box)}
+/* "Places in town" cards and their pictures (img/places) were removed for School Talk (12 Dec 2026, owner request). */
 /* bottom menu (from the teacher's footer design). Home, Map (list of all places) and Passport work now;
    Missions and Rewards open the ST-SYS-001 MVP sheets (3 Nov); Profile opens the character picker (5 Nov). */
 const NAVI={
@@ -862,15 +849,15 @@ const SXMAP='<g fill="none" stroke-linecap="round" stroke-linejoin="round" strok
 function closeTown(){if(TOWN)TOWN.close(true);if(HOST){if(HOST.outer)HOST.outer.remove();HOST=null}document.body.classList.remove('tlock');stopSay()}
 function mount(box){if(HOST&&HOST.outer)closeTown();box.inline=true;HOST=box;render()}
 function unmount(){if(TOWN)TOWN.close(true);if(HOST&&HOST.inline)HOST=null;document.body.classList.remove('tlock')}
-function open(){if(HOST)return;const outer=el('div',{class:'tgame',role:'dialog','aria-label':'Sanor Town'});const inner=el('div',{class:'tin'});outer.append(inner);document.body.append(outer);HOST=inner;HOST.outer=outer;render()}
+function open(){if(HOST)return;const outer=el('div',{class:'tgame',role:'dialog','aria-label':'School Talk'});const inner=el('div',{class:'tin'});outer.append(inner);document.body.append(outer);HOST=inner;HOST.outer=outer;render()}
 function openScene(id,bl){
  const sc=SCENES.find(s=>s.id===id);if(!sc||TOWN)return false;
  if(HOST&&HOST.inline)return false;
- if(!HOST){const outer=el('div',{class:'tgame',role:'dialog','aria-label':'Sanor Town'});const inner=el('div',{class:'tin'});outer.append(inner);document.body.append(outer);HOST=inner;HOST.outer=outer}
+ if(!HOST){const outer=el('div',{class:'tgame',role:'dialog','aria-label':'School Talk'});const inner=el('div',{class:'tin'});outer.append(inner);document.body.append(outer);HOST=inner;HOST.outer=outer}
  playPlace(sc,closeTown,bl);
  if(!TOWN){closeTown();return false}
  return true}
 return {open,openScene,mount,unmount,close:closeTown,get g(){return TOWN},SCENES,LOCKED,hubData:id=>{const s=SCENES.find(x=>x.id===id);return s&&hubOK(s)?(HUB[id]||hubAuto(s)):null},shop:SHOPI,rw:{read:rwRead,xp:rwXP,grant:rwGrant,canteen:canteenMission},
  core:{key:CORE_KEY,mission:CORE_M02,status:coreStatus,open:coreOpen,missions:missionsSheet},
- daily:{key:DM_KEY,missions:DAILY_MISSIONS,day:dmDay,today:dmToday,items:dmItems,status:dmStatus,open:dmOpen,preview:DM_PREVIEW,hostOK:dmHostOK}};/* ST-MEX-001 local prototype: read-only handles for the tests *//* CORE-M02 local prototype: read-only handles for the tests */
+ daily:{key:DM_KEY,missions:DAILY_MISSIONS,day:dmDay,today:dmToday,items:dmItems,status:dmStatus,open:dmOpen,preview:DM_PREVIEW,hostOK:dmHostOK,why:DM_WHY}};/* ST-MEX-001 local prototype: read-only handles for the tests *//* CORE-M02 local prototype: read-only handles for the tests */
 })();

@@ -54,7 +54,7 @@ with sync_playwright() as p:
 
     # 02 registry and content provenance
     reg = pg.evaluate(f"()=>{{const m={M};return [m.id,m.contentVersion,m.perDay,m.pool.length,SanorTown.daily.items(m).map(x=>[x.id,x.src,x.line,x.o,x.ids,x.ans,!!x.hint,x.why[0]!==''])]}}")
-    ck('02a registry: DM-GREET-01, contentVersion DM-GREET-LOCAL-V0.1, 5 items a day from a pool of 10', reg[:4] == [MID, 'DM-GREET-LOCAL-V0.1', 5, 10], reg[:4])
+    ck('02a registry: DM-GREET-01, contentVersion DM-GREET-LOCAL-V0.2, 5 items a day from a pool of 10', reg[:4] == [MID, 'DM-GREET-LOCAL-V0.2', 5, 10], reg[:4])
     ck('02b all 10 pool items resolve to their existing turns (NPC line matches the stored copy)', len(reg[4]) == 10, [x[1] for x in reg[4]])
     ck('02c every item: 3 distinct answers, stable IDs Gxx-KEY/-D1/-D2, answer ID = -KEY, a hint and a why line from the source turn',
        all(len(set(x[3])) == 3 and x[4] == [x[0] + '-KEY', x[0] + '-D1', x[0] + '-D2'] and x[5] == x[0] + '-KEY' and x[6] and x[7] for x in reg[4]))
@@ -176,7 +176,7 @@ with sync_playwright() as p:
     close(); pg.evaluate("()=>SanorTown.daily.status(SanorTown.daily.missions[0])")
     open_dm(); pg.locator('[data-act=start]').click(); w(); close()
     m2 = rec()
-    ck('13b after saving, contentVersion is V0.1 and 12/14/15 Nov are still completed', m2['contentVersion'] == 'DM-GREET-LOCAL-V0.1' and all(m2['days'][k]['completion']['status'] == 'completed' for k in ['2026-11-12', '2026-11-14', '2026-11-15']))
+    ck('13b after saving, contentVersion is V0.2 and 12/14/15 Nov are still completed', m2['contentVersion'] == 'DM-GREET-LOCAL-V0.2' and all(m2['days'][k]['completion']['status'] == 'completed' for k in ['2026-11-12', '2026-11-14', '2026-11-15']))
     for bad in ['{not json', json.dumps({'schemaVersion': 9, 'missions': {}}), json.dumps({'schemaVersion': 1, 'missions': {MID: {'days': {'2026-11-13': {'set': ['G01'], 'run': {'state': 99, 'first': {}}, 'completion': {'status': 'x', 'count': 0}}}}}})]:
         pg.evaluate("([k,v])=>localStorage.setItem(k,v)", [DK, bad]); pg.reload(); ready(); open_dm(); close()
     ck('13c broken or old saves do not crash the mission (no page error)', not errs, errs)
@@ -230,6 +230,50 @@ with sync_playwright() as p:
     ck('16c device without a speech engine: Listen does not break the mission (clip or message), the sentence stays on screen, no page error',
        not e3 and t3 in ('', 'This device has no English voice.', 'Cannot play sound on this device.') and pg3.locator('.dm .ten').count() == 1 and pg3.locator('.dm .topt').count() == 3, ['toast: ' + repr(t3), e3])
     pg3.close()
+
+    # 18 ST-MEX-001 V1.4 content (recovered 12 Dec 2026): CHAT 03 Matrix V1.0 exact text
+    WHY = {"G01-D1": ["“Good night” is normally used when saying goodbye at bedtime, not when greeting someone in the morning.", "“Good night” ใช้กล่าวลาในเวลาก่อนนอน ไม่ใช่ใช้ทักทายตอนเช้า"], "G01-D2": ["The teacher says you are early, but this answer says you are late.", "ครูบอกว่านักเรียนมาเช้า แต่คำตอบนี้กลับบอกว่ามาสาย"], "G02-D1": ["“Good night” is not the appropriate greeting for a morning assembly.", "“Good night” ไม่ใช่คำทักทายที่เหมาะกับการเข้าแถวตอนเช้า"], "G02-D2": ["Going home does not follow the teacher’s instruction to stand in line.", "การบอกว่าจะกลับบ้านไม่ตรงกับคำสั่งให้เข้าแถวของครู"], "G03-D1": ["This answers whether you are ready for class, not how you are feeling.", "ประโยคนี้บอกว่าพร้อมเข้าเรียน แต่ไม่ได้ตอบคำถามว่าสบายดีไหม"], "G03-D2": ["“Nice to meet you” is used when meeting someone, not as a direct answer to “How are you?”", "“Nice to meet you” ใช้เมื่อพบกัน ไม่ใช่คำตอบตรง ๆ ของ “How are you?”"], "G04-D1": ["This responds to “How are you?”, but the speaker asks if you are new here.", "ประโยคนี้ตอบเรื่องสบายดี แต่เพื่อนถามว่าเป็นนักเรียนใหม่หรือไม่"], "G04-D2": ["“Are you …?” needs a form of “be” in the reply, such as “No, I’m not,” not “Yes, I do.”", "คำถาม “Are you …?” ต้องตอบด้วยกริยา be เช่น “No, I’m not” ไม่ใช่ “Yes, I do”"], "G05-D1": ["The reply says you are fine, but it does not answer whether you ate lunch.", "ประโยคนี้บอกว่าสบายดี แต่ยังไม่ตอบว่ากินอาหารกลางวันแล้วหรือยัง"], "G05-D2": ["The question uses past-tense “Did”; “Yes, I will” refers to the future and does not match.", "คำถามใช้ “Did” เพื่อถามเหตุการณ์ที่ผ่านมา แต่ “Yes, I will” กล่าวถึงอนาคตจึงไม่ตรงกัน"], "G06-D1": ["This starts a new question rather than responding to the good wish.", "ประโยคนี้เริ่มถามคำถามใหม่ แทนที่จะขอบคุณและอวยพรกลับ"], "G06-D2": ["This tells your grade level, but it does not respond to the good wish.", "ประโยคนี้บอกระดับชั้น แต่ไม่ได้ตอบรับคำอวยพร"], "G07-D1": ["This asks a new question about directions instead of saying goodbye.", "ประโยคนี้ถามทางไปห้องสมุดแทนการกล่าวลา"], "G07-D2": ["“Good morning” is a greeting, but the friend is saying goodbye.", "“Good morning” เป็นคำทักทาย แต่เพื่อนกำลังกล่าวลา"], "G08-D1": ["This answers a question about someone’s location, not an evening wish.", "ประโยคนี้ตอบเรื่องคนอยู่ในห้องครัว ไม่ใช่ตอบคำอวยพรตอนเย็น"], "G08-D2": ["This asks someone to pass on mangoes instead of returning the good wish.", "ประโยคนี้ขอให้ฝากมะม่วง ไม่ใช่กล่าวอวยพรกลับ"], "G09-D1": ["This says you do not know someone; it does not respond to the good wish.", "ประโยคนี้บอกว่าไม่รู้จักบุคคลหนึ่ง ไม่ใช่ตอบคำอวยพร"], "G09-D2": ["This answers a question about whose house it is, not a wish for a nice day.", "ประโยคนี้ตอบเรื่องเจ้าของบ้าน ไม่ใช่ตอบคำอวยพรให้มีวันที่ดี"], "G10-D1": ["This answers how far away a place is; it does not respond to the good wish.", "ประโยคนี้ตอบว่าใช้เวลาประมาณสองนาที ไม่ใช่ตอบคำอวยพร"], "G10-D2": ["This gives directions rather than responding to “Have a nice day.”", "ประโยคนี้บอกเส้นทาง แทนที่จะตอบคำอวยพร “Have a nice day.”"]}
+    pg.set_viewport_size({'width': 390, 'height': 800}); pg.evaluate("()=>localStorage.removeItem('sanor-town-daily-missions-v1')"); at('2026-11-20T03:00:00Z')
+    ck('18a 20 WHY pairs in the app equal CHAT 03 Matrix V1.0 exactly, keyed G01-D1 … G10-D2', pg.evaluate("()=>SanorTown.daily.why") == WHY)
+    missions(); card = pg.locator('[data-dm-card]').inner_text()
+    ck('18b title EN/TH on the Missions card; cardOpen and today unchanged (BLOCKED: waiting for CHAT 03 exact text)', 'Daily Greetings & Goodbyes · ฝึกทักทายและกล่าวลาในชีวิตประจำวัน' in card and 'Open preview ▶' in card, card)
+    open_dm(); head = pg.locator('.dm .cmhead').inner_text()
+    ck('18c intro: title EN + TH, sub exact, Mission ID DM-GREET-01 kept; today unchanged', 'Daily Greetings & Goodbyes' in head and 'ฝึกทักทายและกล่าวลาในชีวิตประจำวัน' in head and 'Daily practice: greetings, goodbyes and good wishes. · ฝึกประจำวัน: คำทักทาย คำลา และคำอวยพร' in head and 'DM-GREET-01' in head and 'คำทักทายของวันนี้' in pg.locator('.dm').inner_text(), head)
+    flags = [pg.locator('.dm [data-placeholder=flag]').count()]
+    pg.locator('[data-act=start]').click(); w(); flags.append(pg.locator('.dm [data-placeholder=flag]').count())
+    pg.locator('[data-act=prep-next]').click(); w(); flags.append(pg.locator('.dm [data-placeholder=flag]').count())
+    seen = {}; perm = set()
+    for n in range(5):
+        iid = cur(); perm.add(tuple(pg.evaluate("()=>[...document.querySelectorAll('.dm .topt')].map(b=>b.dataset.opt.split('-').pop())")))
+        for d in ('D1', 'D2'):
+            pg.locator(f'.dm .topt[data-opt="{iid}-{d}"]').click(); w(150)
+            en = pg.locator('.dm .tfb .twhy').inner_text(); q = pg.locator(f'.dm .tfb [data-why-th="{iid}-{d}"]'); th = q.inner_text() if q.count() else ''
+            seen[f'{iid}-{d}'] = (en == 'Not quite. ✗ ' + WHY[f'{iid}-{d}'][0] and th == WHY[f'{iid}-{d}'][1] and pg.locator('.dm .tfb .cmhint').count() == 1)
+            w(260)
+        right()
+    ck('18d wrong answers: exact EN + TH WHY of the option pressed (D1, then retry D2), hint kept, all 5 items of the day', len(seen) == 10 and all(seen.values()), seen)
+    ck('18d2 shuffle: options appeared in more than one screen order during the run', len(perm) > 1, perm)
+    flags.append(pg.locator('.dm [data-placeholder=flag]').count())
+    ck('18e preview warning (old text, still not approved) on intro, PREP, practice and summary', flags == [1, 1, 1, 1] and 'not approved yet' in pg.locator('.dm [data-placeholder=flag]').inner_text(), flags)
+    sm = pg.locator('.dm [data-sum=mission]').inner_text()
+    ck('18f summary: doneToday exact; days = real count (1), calendar days not a streak', 'You have completed today’s practice.' in sm and 'นักเรียนทำแบบฝึกประจำวันนี้ครบแล้ว' in sm and 'Days completed: 1' in sm and 'จำนวนวันที่ทำแบบฝึกครบ: 1 วัน' in sm and '{n}' not in sm, sm)
+    close(); at('2026-11-21T03:00:00Z'); start()
+    for n in range(5): right()
+    sm = pg.locator('.dm [data-sum=mission]').inner_text(); close()
+    ck('18g next Thai day done: Days completed: 2', 'Days completed: 2' in sm and 'จำนวนวันที่ทำแบบฝึกครบ: 2 วัน' in sm, sm)
+    allok = pg.evaluate("()=>{const M=SanorTown.daily.missions[0],W=SanorTown.daily.why;return SanorTown.daily.items(M).every(it=>it.ids.slice(1).every(id=>W[id]&&W[id].length===2)&&!W[it.ans])&&Object.keys(W).length===20}")
+    ck('18h all 10 items x 2 wrong options have a WHY by stable id; none for the correct answer; 20 in total', allok)
+    d = {'schemaVersion': 1, 'missions': {MID: {'missionId': MID, 'contentVersion': 'DM-GREET-LOCAL-V0.1', 'daysCompleted': 2, 'savedAt': None, 'days': {
+        '2026-11-18': {'set': ['G01'], 'run': None, 'runs': 1, 'completion': {'status': 'completed', 'completedAt': 'x', 'count': 1}, 'last': None, 'reward': {'eligible': False}},
+        '2026-11-19': {'set': ['G01'], 'run': None, 'runs': 2, 'completion': {'status': 'completed', 'completedAt': 'y', 'count': 1}, 'last': None, 'reward': {'eligible': False}},
+        '2026-11-22': {'set': ['G01', 'G02', 'G03', 'G04', 'G05'], 'run': {'state': 2, 'first': {'G01': 1}, 'attempts': 2, 'wrong': 0}, 'runs': 0, 'completion': {'status': 'in_progress', 'count': 0}, 'last': None}}}}}
+    core1 = ls(CK); app1 = ls(AK)
+    pg.evaluate("([k,v])=>localStorage.setItem(k,v)", [DK, json.dumps(d)]); at('2026-11-22T03:00:00Z'); missions(); open_dm()
+    nores = pg.locator('[data-act=resume]').count() == 0; pg.locator('[data-act=start]').click(); w(); close(); m3 = rec()
+    ck('18i save V0.1 -> V0.2 (written at the next save): unfinished run restarts; completed days kept; daysCompleted 2 (counted from completed days); core/app storage untouched',
+       nores and m3['contentVersion'] == 'DM-GREET-LOCAL-V0.2' and m3['days']['2026-11-18']['completion']['status'] == 'completed' and m3['days']['2026-11-19']['runs'] == 2 and m3.get('daysCompleted') == 2 and ls(CK) == core1 and ls(AK) == app1, m3)
+    ck('18j no XP, no research rows, no reward granted', pg.evaluate("()=>SanorTown.rw.xp(SanorTown.rw.read())") == xp0 and ls(RK) is None and all(not (v.get('reward') or {}).get('eligible') for v in m3['days'].values()))
+    ck('18k app rename kept: page title and footer say School Talk : Phibunmangsahan School', pg.title().startswith('School Talk : Phibunmangsahan School') and 'School Talk : Phibunmangsahan School' in pg.locator('.tfoot').inner_text())
 
     ck('17 no page errors during the run', not errs, errs)
     print(f'{sum(res)} / {len(res)} OK' if all(res) else f'FAILED {len(res) - sum(res)} of {len(res)}')
