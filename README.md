@@ -2,7 +2,7 @@
 
 เมืองจำลองฝึกพูดภาษาอังกฤษสำหรับนักเรียน ม.2 เดินไปคุยกับคนในเมือง 36 สถานที่ เลือกประโยคตอบให้เข้ากับสถานการณ์
 
-**ที่เผยแพร่:** https://khunphibun1234-design.github.io/sanor-town/
+**ที่เผยแพร่:** https://khunphibun1234-design.github.io/school-talk/
 **แยกมาจาก:** [Sanor English World](https://khunphibun1234-design.github.io/sanor-english-world/) (ส่วน Sanor Town)
 
 - แอปหน้าเดียว ไม่ใช้ไลบรารี ไม่ส่งข้อมูลไปที่ใด ความก้าวหน้าเก็บในเครื่องเท่านั้น (คีย์ `sanor-town-app-v1`)
