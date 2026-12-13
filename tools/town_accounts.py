@@ -33,6 +33,8 @@ with sync_playwright() as p:
     ck('A1 nobody logged in: the Log in / Register / Guest screen shows', gate() and pg.locator('[data-ac=login]').count() == 1 and pg.locator('[data-ac=register]').count() == 1 and pg.locator('[data-ac=guest]').count() == 1, pg.locator('#acgate').inner_text()[:120] if gate() else '')
     ck('A1b the screen says accounts stay on this phone', 'saved on this phone only' in pg.locator('#acgate').inner_text())
     tap('[data-ac=register]')
+    yrs = pg.evaluate("()=>[...document.querySelectorAll('#acgate select[name=year] option')].map(o=>o.value)")
+    ck('A2a Register asks the academic year first; the list starts at 2569', pg.locator('#acgate select').first.get_attribute('name') == 'year' and yrs[0] == '2569' and pg.evaluate("()=>document.querySelector('#acgate select[name=year]').value") == '2569', yrs)
     tap('[data-ac=register-go]'); m1 = pg.locator('.acmsg').inner_text()
     pg.fill('#acgate input[name=nick]', 'Ploy'); pg.fill('#acgate input[name=sid]', '12a'); tap('[data-ac=register-go]'); m2 = pg.locator('.acmsg').inner_text()
     pg.fill('#acgate input[name=sid]', '30101'); tap('[data-ac=register-go]'); m3 = pg.locator('.acmsg').inner_text()
@@ -45,9 +47,11 @@ with sync_playwright() as p:
     d = json.loads(ls(AK) or '{}'); a = (d.get('accounts') or [{}])[0]
     ck('A3 register OK: screen closes, account saved on this phone (nickname, ID, class, number)', not gate() and a.get('nick') == 'Ploy' and a.get('sid') == '30101' and a.get('cls') == 'ม.2/3' and a.get('no') == 12 and d.get('active') == a.get('id'), a)
     ck('A3b the first account keeps the progress that was already on this phone', 'A-progress' in (ls(APP) or ''))
+    ck('A3d academic year saved (default 2569)', a.get('year') == '2569', a.get('year'))
     ck('A3c the PIN is not saved as typed (only a 64-character hash)', '13579' not in (ls(AK) or '') and len(a.get('pin', '')) == 64, a.get('pin', '')[:12])
     pg.locator('.sxnav button', has_text='Profile').first.click(); w(500)
     box = pg.locator('.acbox').inner_text() if pg.locator('.acbox').count() else ''
+    ck('A4b Profile shows the academic year', 'ปีการศึกษา 2569' in box, box)
     ck('A4 Profile shows the account (nickname, ID, class, number) and Log out', 'Ploy' in box and '30101' in box and 'ม.2/3' in box and '12' in box and pg.locator('[data-ac=logout]').count() == 1, box)
     tap('[data-ac=logout]'); after_reload()
     ck('A4b Log out: the Log in screen shows again', gate())

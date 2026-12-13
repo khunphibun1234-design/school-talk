@@ -1,11 +1,13 @@
 /* ===== Accounts on this device (owner request, 12 Dec 2026) =====
    Log in / Register / Continue as guest. LOCAL ONLY: accounts and progress stay on this phone; nothing is sent anywhere,
-   no server. Register asks: nickname, student ID, class, number and a 5-digit PIN (only its hash is saved).
+   no server. Register asks: academic year, nickname, student ID, class, number and a 5-digit PIN (only its hash is saved).
    Each account has its own progress: the progress keys below are swapped when another account logs in (then the page reloads).
    Research records (sanor-town-research-*) are NOT touched and are not split by account. */
 const AC_KEY='sanor-town-accounts-v1';
 const AC_PROG=['sanor-town-app-v1','sanor-town-avatar-v1','sanor-town-core-missions-v1','sanor-town-daily-missions-v1','sanor-town-rewards-v1'];
 const AC_CLASSES=Array.from({length:15},(_,i)=>'ม.2/'+(i+1));
+/* academic years (Thai B.E.), starting 2569 (owner request, 13 Dec 2026); the list grows with the calendar so a new year is always there */
+const AC_YEARS=(()=>{let now=2569;try{const d=new Date(),y=d.getFullYear()+543;now=d.getMonth()>=4?y:y-1}catch(e){}const top=Math.max(2569,now)+1,a=[];for(let y=2569;y<=top;y++)a.push(String(y));return a})();
 /* PIN: only a SHA-256 hash of (account id + PIN) is saved, never the PIN itself */
 function acHash(m){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
  const b=Array.from(new TextEncoder().encode(m)),l=b.length*8;b.push(0x80);while(b.length%64!==56)b.push(0);for(let i=7;i>=0;i--)b.push(Math.floor(l/Math.pow(2,8*i))&255);
@@ -89,12 +91,14 @@ function acGate(){if(document.getElementById('acgate'))return;
   const cls=el('select',{name:'cls','aria-label':'Class'},el('option',{value:''},'—'),...AC_CLASSES.map(c=>el('option',{value:c},c)));
   const no=el('input',{type:'number',inputmode:'numeric',min:'1',max:'60',name:'no','aria-label':'Number'});
   const p1=pinIn('pin1','PIN'),p2=pinIn('pin2','Type the PIN again');
+  const yr=el('select',{name:'year','aria-label':'Academic year'},...AC_YEARS.map(y=>el('option',{value:y},y)));
   card.replaceChildren(...head(['Register','ลงทะเบียน']),
-   field('Nickname','ชื่อเล่น',nick),field('Student ID','รหัสประจำตัวนักเรียน',sid),
+   field('Academic year','ปีการศึกษา',yr),field('Nickname','ชื่อเล่น',nick),field('Student ID','รหัสประจำตัวนักเรียน',sid),
    el('div',{class:'acrow'},field('Class','ห้อง',cls),field('Number','เลขที่',no)),
    field('PIN (5 digits)','รหัส PIN 5 หลัก',p1),field('Type the PIN again','กรอกรหัส PIN อีกครั้ง',p2),msg,
    el('button',{class:'btn cta acbig',type:'button','data-ac':'register-go',onclick:()=>{const d=acLoad();
-     const n=nick.value.trim(),s=sid.value.trim(),c=cls.value,k=parseInt(no.value,10),v1=p1.value.trim(),v2=p2.value.trim();
+     const n=nick.value.trim(),s=sid.value.trim(),c=cls.value,k=parseInt(no.value,10),v1=p1.value.trim(),v2=p2.value.trim(),yy=yr.value;
+     if(!AC_YEARS.includes(yy)){msg.textContent='Please choose the academic year. · กรุณาเลือกปีการศึกษา';yr.focus();return}
      if(!n){msg.textContent='Please type your nickname. · กรุณากรอกชื่อเล่น';nick.focus();return}
      if(!/^\d{3,10}$/.test(s)){msg.textContent='Student ID: numbers only. · รหัสประจำตัวนักเรียน: ตัวเลขเท่านั้น';sid.focus();return}
      if(!c){msg.textContent='Please choose your class. · กรุณาเลือกห้อง';cls.focus();return}
@@ -102,7 +106,7 @@ function acGate(){if(document.getElementById('acgate'))return;
      if(!pinOK(v1)){msg.textContent='PIN: 5 numbers. · รหัส PIN ตัวเลข 5 หลัก';p1.focus();return}
      if(v1!==v2){msg.textContent='The two PINs are not the same. · รหัส PIN ทั้งสองช่องไม่ตรงกัน';p2.value='';p2.focus();return}
      if(d.accounts.some(a=>a.sid===s)){msg.textContent='This student ID is already registered on this phone. Please log in. · รหัสนี้ลงทะเบียนในเครื่องนี้แล้ว กรุณาเข้าสู่ระบบ';return}
-     const id='u'+Date.now().toString(36);const a={id,nick:n,sid:s,cls:c,no:k,pin:acHash(id+'|'+v1),created:new Date().toISOString()};d.accounts.push(a);
+     const id='u'+Date.now().toString(36);const a={id,year:yy,nick:n,sid:s,cls:c,no:k,pin:acHash(id+'|'+v1),created:new Date().toISOString()};d.accounts.push(a);
      if(!acSave(d)){msg.textContent='Cannot save on this phone. · บันทึกในเครื่องนี้ไม่ได้';return}
      done(a.id)}},'Register⁣ลงทะเบียน'),
    el('button',{class:'btn tx',type:'button',onclick:login},'Have an account? Log in⁣มีบัญชีแล้ว เข้าสู่ระบบ'),
