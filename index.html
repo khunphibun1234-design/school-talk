@@ -983,7 +983,7 @@ function vcKey(text,slow){const s=(slow?'s|':'n|')+String(text).replace(/\s+/g,'
   for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
   h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
   return(4294967296*(2097151&h2)+(h1>>>0)).toString(16)}
-const BUILD='20261214e';/* bump when voice files change: it forces browsers to fetch the new files together */
+const BUILD='20261214f';/* bump when voice files change: it forces browsers to fetch the new files together */
 try{fetch('voice/index.json?v='+BUILD).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.clips&&j.bundles)VC.idx=j}).catch(e=>{VC.err='index: '+e})}catch(e){}
 /* One shared <audio> element (works with the iPhone silent switch). It is "unlocked" by the first tap. */
 function vcEl(){try{if(!VC.el){VC.el=new Audio();VC.el.preload='auto';VC.el.setAttribute('playsinline','')}
@@ -5967,7 +5967,7 @@ function render(){TAB='phibun';/* line tabs are hidden: Home always shows the Ou
    /* School Talk (12 Dec 2026, owner request): "Choose me" moved out of the banner to its own row under it */
    (()=>{const av=avGet();const ic=el('span',{class:'sxmei','aria-hidden':'true'});ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#2F5BFF" stroke-width="2" stroke-linecap="round">'+NAVI.profile+'</svg>';
     return el('button',{class:'sxme sxmerow'+(av?' fig':''),type:'button',onclick:profileSheet,'aria-label':av?'My character: '+AVS[av][0]+'. Change in Profile':'Choose your character in Profile'},
-     av?el('img',{src:'img/avatar/'+av+'-head.png',alt:'',width:'44',height:'44',decoding:'async'}):ic,
+     av?el('img',{src:'img/avatar/'+av+'-me.png',alt:'',width:'44',height:'44',decoding:'async'}):ic,
      el('span',{class:'sxmet'},av?'Me':'Choose me',el('small',{},av?'ฉัน':'เลือกตัวละคร')),sxIcon('chev','sxmego'))})(),
    el('button',{class:'sxstats',type:'button',onclick:passportSheet,'aria-label':'People you talked to: '+done+' of '+total+'. Open passport'},
     el('span',{class:'sxring',style:'--p:'+(total?Math.round(done/total*100):0)},el('b',{},done),el('small',{},'/ '+total)),

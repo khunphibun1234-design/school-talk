@@ -802,7 +802,7 @@ function render(){TAB='phibun';/* line tabs are hidden: Home always shows the Ou
    /* School Talk (12 Dec 2026, owner request): "Choose me" moved out of the banner to its own row under it */
    (()=>{const av=avGet();const ic=el('span',{class:'sxmei','aria-hidden':'true'});ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#2F5BFF" stroke-width="2" stroke-linecap="round">'+NAVI.profile+'</svg>';
     return el('button',{class:'sxme sxmerow'+(av?' fig':''),type:'button',onclick:profileSheet,'aria-label':av?'My character: '+AVS[av][0]+'. Change in Profile':'Choose your character in Profile'},
-     av?el('img',{src:'img/avatar/'+av+'-head.png',alt:'',width:'44',height:'44',decoding:'async'}):ic,
+     av?el('img',{src:'img/avatar/'+av+'-me.png',alt:'',width:'44',height:'44',decoding:'async'}):ic,
      el('span',{class:'sxmet'},av?'Me':'Choose me',el('small',{},av?'ฉัน':'เลือกตัวละคร')),sxIcon('chev','sxmego'))})(),
    el('button',{class:'sxstats',type:'button',onclick:passportSheet,'aria-label':'People you talked to: '+done+' of '+total+'. Open passport'},
     el('span',{class:'sxring',style:'--p:'+(total?Math.round(done/total*100):0)},el('b',{},done),el('small',{},'/ '+total)),
