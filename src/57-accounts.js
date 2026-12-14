@@ -39,31 +39,55 @@ function acGate(){if(document.getElementById('acgate'))return;
  const msg=el('p',{class:'acmsg',role:'alert','aria-live':'polite'});
  const field=(lab,th,input)=>el('label',{class:'acf'},el('span',{},lab,el('small',{},th)),input);
  const head=sub=>[el('img',{class:'aclogo',src:'img/sanor-town-logo-light.png',alt:'School Talk',width:'120',height:'117'}),el('h2',{},sub[0]),el('p',{class:'acsub'},sub[1])];
- function home(){msg.textContent='';
-  card.replaceChildren(...head(['Welcome to School Talk','ยินดีต้อนรับสู่ School Talk']),
-   el('button',{class:'btn cta acbig',type:'button','data-ac':'login',onclick:login},'Log in⁣เข้าสู่ระบบ'),
-   el('button',{class:'btn acbig acsec',type:'button','data-ac':'register',onclick:register},'Register⁣ลงทะเบียน'),
-   el('button',{class:'btn tx acguest',type:'button','data-ac':'guest',onclick:()=>done('guest')},'Continue as guest⁣เข้าใช้โดยไม่มีบัญชี'),
-   el('p',{class:'acnote'},'Your account and progress are saved on this phone only. Nothing is sent anywhere.⁣บัญชีและความก้าวหน้าบันทึกในโทรศัพท์เครื่องนี้เท่านั้น ไม่ส่งไปที่ใด'))}
+ /* Welcome page (owner design, 14 Dec 2026): picture on top, logo, title, Log in / Register / Guest, privacy note */
+ const ico=d=>{const sp=el('span',{class:'acico','aria-hidden':'true'});sp.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';return sp};
+ const IC={login:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>',
+  reg:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M19 8v6M16 11h6"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/>'};
+ function home(){msg.textContent='';wrap.classList.add('achome');
+  const big=(cls,act,icon,en,th,fn)=>el('button',{class:'btn acbig acwbtn '+cls,type:'button','data-ac':act,onclick:fn},ico(IC[icon]),el('span',{class:'acwt'},el('b',{},en),el('small',{},th)));
+  card.replaceChildren(
+   el('div',{class:'acwhero'},el('img',{src:'img/welcome-hero.jpg',alt:'A student waves and says Hello in front of the school.',width:'851',height:'650'})),
+   el('div',{class:'acwbody'},
+    el('div',{class:'acwlogo'},el('img',{src:'img/sanor-town-logo-light.png',alt:'School Talk',width:'120',height:'117'})),
+    el('h2',{},'Welcome to School Talk'),el('p',{class:'acsub'},'ยินดีต้อนรับสู่ School Talk'),el('p',{class:'acschool'},'Phibunmangsahan School'),
+    big('cta','login','login','Log in','เข้าสู่ระบบ',login),
+    big('acsec','register','reg','Register','ลงทะเบียน',register),
+    el('button',{class:'btn tx acguest',type:'button','data-ac':'guest',onclick:()=>done('guest')},'Continue as guest⁣เข้าใช้โดยไม่มีบัญชี'),
+    el('div',{class:'acwfoot'},ico(IC.lock),el('p',{class:'acnote'},'Your account and progress are saved on this phone only. Nothing is sent anywhere.⁣บัญชีและความก้าวหน้าบันทึกในโทรศัพท์เครื่องนี้เท่านั้น ไม่ส่งไปที่ใด'))))}
  const pinIn=(name,lab)=>el('input',{type:'password',inputmode:'numeric',autocomplete:'off',maxlength:'5',pattern:'[0-9]*',name,'aria-label':lab});
  const pinOK=v=>/^\d{5}$/.test(v);
+ /* picture-on-top layout shared by Welcome and Log in */
+ const heroPage=(img,w,h,alt,title,th,...rest)=>{wrap.classList.add('achome');wrap.classList.remove('acreg');return [
+   el('div',{class:'acwhero'},el('img',{src:img,alt,width:String(w),height:String(h),style:'aspect-ratio:'+w+'/'+h})),
+   el('div',{class:'acwbody'},el('div',{class:'acwlogo'},el('img',{src:'img/sanor-town-logo-light.png',alt:'School Talk',width:'120',height:'117'})),
+    el('h2',{},title),el('p',{class:'acsub'},th),el('p',{class:'acschool'},'Phibunmangsahan School'),...rest)]};
+ IC.user='<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>';
+ IC.eye='<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+ IC.eyeoff='<path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>';
+ const iconIn=(icon,input,eye)=>{const box=el('div',{class:'acin'},ico(IC[icon]),input);
+  if(eye){const t=el('button',{class:'acieye',type:'button','aria-label':'Show PIN','data-ac':'pin-eye'});t.append(ico(IC.eye));
+   t.onclick=()=>{const show=input.type==='password';input.type=show?'text':'password';t.setAttribute('aria-label',show?'Hide PIN':'Show PIN');t.replaceChildren(ico(show?IC.eyeoff:IC.eye))};box.append(t)}
+  return box};
  function login(){msg.textContent='';const d=acLoad();
   const sid=el('input',{type:'text',inputmode:'numeric',autocomplete:'off',maxlength:'10',name:'sid','aria-label':'Student ID'});
   const pin=pinIn('pin','PIN');
-  card.replaceChildren(...head(['Log in','เข้าสู่ระบบ']),
-   field('Student ID','รหัสประจำตัวนักเรียน',sid),field('PIN (5 digits)','รหัส PIN 5 หลัก',pin),msg,
-   el('button',{class:'btn cta acbig',type:'button','data-ac':'login-go',onclick:()=>{const v=sid.value.trim(),p=pin.value.trim();const a=d.accounts.find(x=>x.sid===v);
+  const go=()=>{const v=sid.value.trim(),p=pin.value.trim();const a=d.accounts.find(x=>x.sid===v);
      if(!/^\d{3,10}$/.test(v)){msg.textContent='Please type your student ID (numbers only). · กรุณากรอกรหัสประจำตัวนักเรียน (ตัวเลขเท่านั้น)';sid.focus();return}
      if(!a){msg.textContent='No account with this student ID on this phone. Please register first. · ยังไม่มีบัญชีรหัสนี้ในเครื่องนี้ กรุณาลงทะเบียนก่อน';return}
      if(!a.pin){setPin(a);return}/* account made before PINs (12 Dec): set a PIN now */
      if(!pinOK(p)){msg.textContent='PIN: 5 numbers. · รหัส PIN ตัวเลข 5 หลัก';pin.focus();return}
      if(acHash(a.id+'|'+p)!==a.pin){msg.textContent='Wrong PIN. Please try again. · รหัส PIN ไม่ถูกต้อง ลองใหม่อีกครั้ง';pin.value='';pin.focus();return}
-     done(a.id)}},'Log in⁣เข้าสู่ระบบ'),
+     done(a.id)};
+  pin.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  card.replaceChildren(...heroPage('img/login-hero.jpg',852,525,'Two students smile in front of the school.','Log in','เข้าสู่ระบบ',
+   field('Student ID','รหัสประจำตัวนักเรียน',iconIn('user',sid)),field('PIN (5 digits)','รหัส PIN 5 หลัก',iconIn('lock',pin,true)),msg,
+   el('button',{class:'btn cta acbig',type:'button','data-ac':'login-go',onclick:go},'Log in⁣เข้าสู่ระบบ'),
    el('button',{class:'btn tx',type:'button','data-ac':'forgot',onclick:forgot},'Forgot PIN?⁣ลืมรหัส PIN'),
    el('button',{class:'btn tx',type:'button',onclick:register},'No account? Register⁣ยังไม่มีบัญชี ลงทะเบียน'),
-   el('button',{class:'btn tx',type:'button',onclick:home},'◀ Back⁣กลับ'));sid.focus()}
+   el('button',{class:'btn tx',type:'button',onclick:home},'◀ Back⁣กลับ')));sid.focus()}
  /* set (or reset) the PIN of account a */
- function setPin(a,title){msg.textContent='';const p1=pinIn('pin1','New PIN'),p2=pinIn('pin2','Type the PIN again');
+ function setPin(a,title){wrap.classList.remove('achome','acreg');msg.textContent='';const p1=pinIn('pin1','New PIN'),p2=pinIn('pin2','Type the PIN again');
   card.replaceChildren(...head(title||['Set your PIN','ตั้งรหัส PIN']),el('p',{class:'acsub'},a.nick+' · '+a.cls+' No. '+a.no),
    field('New PIN (5 digits)','รหัส PIN ใหม่ 5 หลัก',p1),field('Type the PIN again','กรอกรหัส PIN อีกครั้ง',p2),msg,
    el('button',{class:'btn cta acbig',type:'button','data-ac':'pin-go',onclick:()=>{const v1=p1.value.trim(),v2=p2.value.trim();
@@ -74,7 +98,7 @@ function acGate(){if(document.getElementById('acgate'))return;
      done(x.id)}},'Save PIN⁣บันทึกรหัส PIN'),
    el('button',{class:'btn tx',type:'button',onclick:home},'◀ Back⁣กลับ'));p1.focus()}
  /* forgot PIN: the same student ID, nickname, class and number as at registration → set a new PIN */
- function forgot(){msg.textContent='';
+ function forgot(){wrap.classList.remove('achome','acreg');msg.textContent='';
   const sid=el('input',{type:'text',inputmode:'numeric',autocomplete:'off',maxlength:'10',name:'sid','aria-label':'Student ID'});
   const nick=el('input',{type:'text',autocomplete:'off',maxlength:'20',name:'nick','aria-label':'Nickname'});
   const cls=el('select',{name:'cls','aria-label':'Class'},el('option',{value:''},'—'),...AC_CLASSES.map(c=>el('option',{value:c},c)));
@@ -85,17 +109,17 @@ function acGate(){if(document.getElementById('acgate'))return;
      if(!a||a.nick.toLowerCase()!==nick.value.trim().toLowerCase()||a.cls!==cls.value||a.no!==parseInt(no.value,10)){msg.textContent='These details do not match an account on this phone. · ข้อมูลไม่ตรงกับบัญชีในเครื่องนี้';return}
      setPin(a,['Set a new PIN','ตั้งรหัส PIN ใหม่'])}},'Next ▶⁣ต่อไป'),
    el('button',{class:'btn tx',type:'button',onclick:login},'◀ Back⁣กลับ'));sid.focus()}
- function register(){msg.textContent='';
+ function register(){wrap.classList.remove('achome','acreg');msg.textContent='';
   const nick=el('input',{type:'text',autocomplete:'off',maxlength:'20',name:'nick','aria-label':'Nickname'});
   const sid=el('input',{type:'text',inputmode:'numeric',autocomplete:'off',maxlength:'10',name:'sid','aria-label':'Student ID'});
   const cls=el('select',{name:'cls','aria-label':'Class'},el('option',{value:''},'—'),...AC_CLASSES.map(c=>el('option',{value:c},c)));
   const no=el('input',{type:'number',inputmode:'numeric',min:'1',max:'60',name:'no','aria-label':'Number'});
   const p1=pinIn('pin1','PIN'),p2=pinIn('pin2','Type the PIN again');
   const yr=el('select',{name:'year','aria-label':'Academic year'},...AC_YEARS.map(y=>el('option',{value:y},y)));
-  card.replaceChildren(...head(['Register','ลงทะเบียน']),
+  card.replaceChildren(...heroPage('img/register-hero.jpg',887,420,'A smiling student with a school bag in front of the school.','Register','ลงทะเบียน',
    field('Academic year','ปีการศึกษา',yr),field('Nickname','ชื่อเล่น',nick),field('Student ID','รหัสประจำตัวนักเรียน',sid),
    el('div',{class:'acrow'},field('Class','ห้อง',cls),field('Number','เลขที่',no)),
-   field('PIN (5 digits)','รหัส PIN 5 หลัก',p1),field('Type the PIN again','กรอกรหัส PIN อีกครั้ง',p2),msg,
+   field('PIN (5 digits)','รหัส PIN 5 หลัก',iconIn('lock',p1,true)),field('Type the PIN again','กรอกรหัส PIN อีกครั้ง',iconIn('lock',p2,true)),msg,
    el('button',{class:'btn cta acbig',type:'button','data-ac':'register-go',onclick:()=>{const d=acLoad();
      const n=nick.value.trim(),s=sid.value.trim(),c=cls.value,k=parseInt(no.value,10),v1=p1.value.trim(),v2=p2.value.trim(),yy=yr.value;
      if(!AC_YEARS.includes(yy)){msg.textContent='Please choose the academic year. · กรุณาเลือกปีการศึกษา';yr.focus();return}
@@ -110,5 +134,5 @@ function acGate(){if(document.getElementById('acgate'))return;
      if(!acSave(d)){msg.textContent='Cannot save on this phone. · บันทึกในเครื่องนี้ไม่ได้';return}
      done(a.id)}},'Register⁣ลงทะเบียน'),
    el('button',{class:'btn tx',type:'button',onclick:login},'Have an account? Log in⁣มีบัญชีแล้ว เข้าสู่ระบบ'),
-   el('button',{class:'btn tx',type:'button',onclick:home},'◀ Back⁣กลับ'));nick.focus()}
+   el('button',{class:'btn tx',type:'button',onclick:home},'◀ Back⁣กลับ')));wrap.classList.add('acreg');nick.focus()}
  home()}
