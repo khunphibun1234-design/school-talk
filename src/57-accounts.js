@@ -41,7 +41,7 @@ function acGate(){if(document.getElementById('acgate'))return;
  const head=sub=>[el('img',{class:'aclogo',src:'img/sanor-town-logo-light.png',alt:'School Talk',width:'120',height:'117'}),el('h2',{},sub[0]),el('p',{class:'acsub'},sub[1])];
  /* Welcome page (owner design, 14 Dec 2026): picture on top, logo, title, Log in / Register / Guest, privacy note */
  const ico=d=>{const sp=el('span',{class:'acico','aria-hidden':'true'});sp.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';return sp};
- const IC={login:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>',
+ const IC={book:'<path d="M2 5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v15a2 2 0 0 0-2-2H2z"/><path d="M22 5a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v15a2 2 0 0 1 2-2h8z"/>',login:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/>',
   reg:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M19 8v6M16 11h6"/>',
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1"/>'};
  function home(){msg.textContent='';wrap.classList.add('achome');
@@ -54,6 +54,7 @@ function acGate(){if(document.getElementById('acgate'))return;
     big('cta','login','login','Log in','เข้าสู่ระบบ',login),
     big('acsec','register','reg','Register','ลงทะเบียน',register),
     el('button',{class:'btn tx acguest',type:'button','data-ac':'guest',onclick:()=>done('guest')},'Continue as guest⁣เข้าใช้โดยไม่มีบัญชี'),
+    el('button',{class:'btn acguide',type:'button','data-ac':'guide',onclick:guide},ico(IC.book),el('span',{},'How to register⁣วิธีลงทะเบียน / คู่มือการใช้งาน')),
     el('div',{class:'acwfoot'},ico(IC.lock),el('p',{class:'acnote'},'Your account and progress are saved on this phone only. Nothing is sent anywhere.⁣บัญชีและความก้าวหน้าบันทึกในโทรศัพท์เครื่องนี้เท่านั้น ไม่ส่งไปที่ใด'))))}
  const pinIn=(name,lab)=>el('input',{type:'password',inputmode:'numeric',autocomplete:'off',maxlength:'5',pattern:'[0-9]*',name,'aria-label':lab});
  const pinOK=v=>/^\d{5}$/.test(v);
@@ -69,6 +70,31 @@ function acGate(){if(document.getElementById('acgate'))return;
   if(eye){const t=el('button',{class:'acieye',type:'button','aria-label':'Show PIN','data-ac':'pin-eye'});t.append(ico(IC.eye));
    t.onclick=()=>{const show=input.type==='password';input.type=show?'text':'password';t.setAttribute('aria-label',show?'Hide PIN':'Show PIN');t.replaceChildren(ico(show?IC.eyeoff:IC.eye))};box.append(t)}
   return box};
+ /* registration guide, opened from the Welcome page (14 Dec 2026) */
+ function guide(){wrap.classList.remove('achome','acreg');msg.textContent='';
+  const step=(n,t)=>el('li',{class:'acgstep'},el('span',{class:'acgn','aria-hidden':'true'},String(n)),el('div',{},t));
+  const tip=t=>el('li',{},t);
+  card.replaceChildren(...head(['How to register','วิธีลงทะเบียนและใช้งาน']),
+   el('div',{class:'acguidebox'},
+    el('h3',{},'First time⁣ใช้ครั้งแรก'),
+    el('ol',{class:'acgsteps'},
+     step(1,'Tap Register.⁣กดปุ่ม Register (ลงทะเบียน) ที่หน้าแรก'),
+     step(2,'Choose the academic year. Type your nickname, student ID, class and number.⁣เลือกปีการศึกษา กรอกชื่อเล่น รหัสประจำตัวนักเรียน ห้อง และเลขที่'),
+     step(3,'Make a 5-digit PIN and type it again. Remember your PIN.⁣ตั้งรหัส PIN ตัวเลข 5 หลัก แล้วกรอกซ้ำอีกครั้ง จำรหัสไว้ให้ดี'),
+     step(4,'Tap Register. You can start right away.⁣กด Register แล้วเริ่มใช้งานได้ทันที')),
+    el('h3',{},'Next time⁣ครั้งต่อไป'),
+    el('p',{},'Tap Log in. Type your student ID and PIN.⁣กด Log in แล้วกรอกรหัสประจำตัวนักเรียนและ PIN'),
+    el('h3',{},'Forgot your PIN?⁣ลืมรหัส PIN'),
+    el('p',{},'On the Log in page, tap Forgot PIN? Type your student ID, nickname, class and number. Then make a new PIN.⁣ที่หน้า Log in กด Forgot PIN? กรอกรหัสประจำตัวนักเรียน ชื่อเล่น ห้อง และเลขที่ให้ตรงกับตอนลงทะเบียน แล้วตั้ง PIN ใหม่'),
+    el('h3',{},'Good to know⁣ควรรู้'),
+    el('ul',{class:'acgtips'},
+     tip('Your account is on this phone only. On another phone, register again. Your progress does not move.⁣บัญชีอยู่ในโทรศัพท์เครื่องนี้เท่านั้น ถ้าใช้เครื่องอื่นต้องลงทะเบียนใหม่ และความก้าวหน้าไม่ย้ายตามไป'),
+     tip('One phone can have many accounts. Each account has its own progress.⁣โทรศัพท์หนึ่งเครื่องมีได้หลายบัญชี ความก้าวหน้าแยกกัน'),
+     tip('Do not tell anyone your PIN.⁣อย่าบอกรหัส PIN ให้คนอื่นรู้'),
+     tip('If you clear the browser data or remove the app, your account and progress will be deleted.⁣ถ้าล้างข้อมูลเบราว์เซอร์หรือลบแอปออก บัญชีและความก้าวหน้าจะหายไป'),
+     tip('Continue as guest: use the app without an account.⁣Continue as guest: เข้าใช้ได้โดยไม่มีบัญชี'))),
+   el('button',{class:'btn cta acbig',type:'button','data-ac':'guide-register',onclick:register},'Register now⁣ลงทะเบียนเลย'),
+   el('button',{class:'btn tx',type:'button',onclick:home},'◀ Back⁣กลับ'));card.parentNode.scrollTop=0}
  function login(){msg.textContent='';const d=acLoad();
   const sid=el('input',{type:'text',inputmode:'numeric',autocomplete:'off',maxlength:'10',name:'sid','aria-label':'Student ID'});
   const pin=pinIn('pin','PIN');

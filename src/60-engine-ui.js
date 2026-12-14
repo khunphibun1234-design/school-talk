@@ -197,9 +197,11 @@ const avSet=v=>{try{localStorage.setItem(AVKEY,v)}catch(e){}};
    a still picture when the device asks for reduced motion */
 const avStill=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 const avPic=(k,clip)=>'img/avatar/'+k+(avStill()||!clip?'.png':'-'+clip+'.webp');
+/* still pictures for Choose your character (teacher's pictures, 14 Dec 2026) */
+const avPick=k=>'img/avatar/'+k+'-pick.webp';
 function profileSheet(){
  mrSheet('Profile',(x)=>{const btns=[];
-  const pick=v=>{avSet(v);btns.forEach(b=>{const on=b.dataset.av===v;b.setAttribute('aria-pressed',String(on));b.querySelector('img').src=avPic(b.dataset.av,on?'wave':'')});if(DREW)render()};
+  const pick=v=>{avSet(v);btns.forEach(b=>{const on=b.dataset.av===v;b.setAttribute('aria-pressed',String(on));b.querySelector('img').src=avPick(b.dataset.av)});if(DREW)render()};
   const cur=avGet();
   const ac=acActive();
   return [el('div',{class:'row'},el('h2',{},'Profile⁣โปรไฟล์'),x),
@@ -208,7 +210,7 @@ function profileSheet(){
     el('button',{class:'btn acout',type:'button','data-ac':'logout',onclick:acLogout},'Log out / Switch user⁣ออกจากระบบ / เปลี่ยนผู้ใช้')):null,
    el('h3',{},'Choose your character⁣เลือกตัวละครของคุณ'),
    el('ul',{class:'pfpick'},Object.keys(AVS).map(k=>{const b=el('button',{type:'button','data-av':k,'aria-pressed':String(cur===k),onclick:()=>pick(k)},
-     el('img',{src:avPic(k,cur===k?'wave':''),alt:'',width:'136',height:'384',decoding:'async'}),el('b',{},AVS[k][0]),el('small',{},AVS[k][1]),el('span',{class:'pfon'},'✓ Selected · เลือกแล้ว'));
+     el('img',{src:avPick(k),alt:'',width:'490',height:'763',decoding:'async'}),el('b',{},AVS[k][0]),el('small',{},AVS[k][1]),el('span',{class:'pfon'},'✓ Selected · เลือกแล้ว'));
     btns.push(b);return el('li',{},b)})),
    el('p',{class:'mrnote'},'Your character shows on the home page and when you finish a place. It is saved on this device only.⁣ตัวละครจะแสดงที่หน้าแรกและตอนทำสถานที่สำเร็จ บันทึกไว้ในเครื่องนี้เท่านั้น')]})}
 function rewardsSheet(){const r=rwRead(),xp=rwXP(r);
